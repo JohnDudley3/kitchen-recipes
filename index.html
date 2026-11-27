@@ -1,1436 +1,213 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to the Kitchen — Main Recipes &amp; Drinks</title>
-  <!-- Load Tailwind CSS for responsive layout and utility styling -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Fraunces display serif and Plus Jakarta Sans UI typography -->
+  <title>Welcome to the Kitchen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Culinary Copper Dark Theme Design Tokens */
-    :root {
-      --bg-page: #130E0C;
-      --bg-elevated: #1B1411;
-      --surface-odd: #211814;
-      --surface-even: #261C17;
-      --surface-warm: #30221C;
-      --copper: #D47A46;
-      --copper-hover: #E28B58;
-      --copper-deep: #9E5227;
-      --copper-glow: rgba(212, 122, 70, 0.22);
-      --amber-badge: #F2B880;
-      --ink: #F7EFEA;
-      --ink-muted: #B9A59B;
-      --ink-subtle: #8C776D;
-      --border: #3B2B24;
-      --border-strong: #584137;
+    /* =========================================================
+       THEME TOKENS
+       Light: Coastal Aperitivo & Terracotta (Default)
+       Dark:  Midnight Supper Club
+       ========================================================= */
+    :root,
+    [data-theme="light"] {
+      --bg: #FAF7F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F3ECE7;
+      --surface-hover: #EFE6DF;
+      --border: #E5D9D0;
+      --border-strong: #D4C3B6;
+      --text: #1E242B;
+      --text-muted: #5C646D;
+      --text-subtle: #828A93;
+      --primary: #C85A32;
+      --primary-hover: #B04A25;
+      --primary-soft: rgba(200, 90, 50, 0.11);
+      --secondary: #2B7A78;
+      --secondary-soft: rgba(43, 122, 120, 0.11);
+      --badge-bg: #F2EAE4;
+      --badge-text: #593A2B;
+      --shadow-sm: 0 2px 8px rgba(30, 36, 43, 0.05);
+      --shadow-md: 0 10px 30px rgba(30, 36, 43, 0.08);
+      --shadow-lg: 0 20px 50px rgba(30, 36, 43, 0.14);
+      --header-bg: rgba(250, 247, 245, 0.88);
+      --overlay: rgba(20, 17, 16, 0.45);
+    }
+
+    [data-theme="dark"] {
+      --bg: #141110;
+      --surface: #1F1A18;
+      --surface-alt: #29221F;
+      --surface-hover: #322A26;
+      --border: #362D28;
+      --border-strong: #4A3E38;
+      --text: #F5EFEA;
+      --text-muted: #BFB4AC;
+      --text-subtle: #8F847D;
+      --primary: #E08A4B;
+      --primary-hover: #EB9B60;
+      --primary-soft: rgba(224, 138, 75, 0.16);
+      --secondary: #5BB3AE;
+      --secondary-soft: rgba(91, 179, 174, 0.15);
+      --badge-bg: #2D2521;
+      --badge-text: #E9C7AD;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --header-bg: rgba(20, 17, 16, 0.88);
+      --overlay: rgba(0, 0, 0, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--bg-page);
-      color: var(--ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-display {
+    h1, h2, h3, .brand-title {
       font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
     }
 
-    /* Alternating dark espresso card surfaces */
-    .catalog-card:nth-child(odd) {
-      background-color: var(--surface-odd);
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
     }
 
-    .catalog-card:nth-child(even) {
-      background-color: var(--surface-even);
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .drawer-backdrop {
-      transition: opacity 0.22s ease;
+    /* =========================================================
+       HEADER & NAVIGATION
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .drawer-panel {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    /* Hide scrollbar on horizontal quick strip while preserving touch scroll */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
     }
 
-    /* Circular avatar framing standard for chef portraits and ensemble fallback */
-    .chef-avatar {
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       object-fit: cover;
+      border: 2px solid var(--primary);
+      background: var(--surface-alt);
+      flex-shrink: 0;
     }
 
-    /* Tactile segmented mode toggle pill indicator */
-    .mode-pill-btn[aria-pressed="true"] {
-      background: linear-gradient(135deg, #D47A46 0%, #B35E2E 100%);
-      color: #130E0C;
-      box-shadow: 0 2px 10px rgba(212, 122, 70, 0.32);
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col selection:bg-[#D47A46] selection:text-[#130E0C]">
-
-  <!-- Sticky Top Header Bar -->
-  <header class="sticky top-0 z-30 border-b border-[#3B2B24] bg-[#130E0C]/95 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-3.5 space-y-2.5">
-      <!-- Row 1: Brand + Tactile Segmented Mode Toggle (Main Recipes vs Drinks) + Chefs Toggle -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <!-- Brand & Dynamic Mode Subtitle -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#D47A46] to-[#8C451E] flex items-center justify-center text-[#130E0C] font-display font-bold text-base shrink-0 shadow-inner">
-            K
-          </div>
-          <div class="min-w-0">
-            <h1 class="font-display text-lg sm:text-2xl font-bold tracking-tight text-[#F7EFEA] truncate">
-              Welcome to the Kitchen
-            </h1>
-            <p id="modeSubtitle" class="text-[11px] sm:text-xs font-medium text-[#F2B880] truncate">
-              ~1,800 Food Recipes &bull; 40 Seasons
-            </p>
-          </div>
-        </div>
-
-        <!-- Primary Controls Cluster: Mode Toggle + Chefs View Toggle -->
-        <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-          <!-- Tactile Segmented Mode Toggle: Main Recipes vs Drinks -->
-          <div
-            role="group"
-            aria-label="Catalog Mode Switcher"
-            class="inline-flex flex-1 sm:flex-initial rounded-xl border border-[#584137] bg-[#211814] p-1 shadow-inner"
-          >
-            <button
-              id="modeMainBtn"
-              type="button"
-              aria-pressed="true"
-              class="mode-pill-btn flex-1 sm:flex-initial rounded-lg px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap"
-            >
-              Main Recipes
-            </button>
-            <button
-              id="modeDrinksBtn"
-              type="button"
-              aria-pressed="false"
-              class="mode-pill-btn flex-1 sm:flex-initial rounded-lg px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-bold text-[#B9A59B] hover:text-[#F7EFEA] transition-all cursor-pointer whitespace-nowrap"
-            >
-              Drinks
-            </button>
-          </div>
-
-          <!-- Chefs Roster Toggle Button -->
-          <button
-            id="toggleChefsBtn"
-            type="button"
-            aria-pressed="false"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-[#584137] bg-[#261C17] hover:border-[#D47A46] text-[#F7EFEA] px-3 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#D47A46]" aria-hidden="true"></span>
-            <span>Chefs</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Row 2: Global Keyword Search & Intelligent Filtering Drawer Trigger -->
-      <div id="catalogToolbar" class="flex items-center gap-2">
-        <div class="relative flex-1 min-w-0">
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="Search ~1,800 recipes by dish, ingredient, menu category, meal, or chef..."
-            aria-label="Search recipes"
-            class="w-full rounded-xl border border-[#584137] bg-[#1B1411] px-3.5 py-2 pr-8 text-xs sm:text-sm text-[#F7EFEA] placeholder:text-[#8C776D] focus:outline-none focus:border-[#D47A46] focus:ring-2 focus:ring-[#D47A46]/30 transition"
-          />
-          <button
-            id="clearSearchBtn"
-            type="button"
-            aria-label="Clear search"
-            class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[#B9A59B] hover:text-[#F7EFEA] text-sm font-bold p-1 cursor-pointer"
-          >
-            &times;
-          </button>
-        </div>
-
-        <button
-          id="openDrawerBtn"
-          type="button"
-          class="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#30221C] hover:bg-[#3D2C24] border border-[#D47A46]/60 text-[#F7EFEA] font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 transition cursor-pointer shrink-0"
-        >
-          <span class="text-[#D47A46]">&#9776;</span>
-          <span class="hidden xs:inline sm:inline">Intelligent Filtering</span>
-          <span class="sm:hidden">Filters</span>
-          <span
-            id="headerFilterBadge"
-            class="rounded-full bg-[#D47A46] text-[#130E0C] px-1.5 py-0.5 text-[11px] font-extrabold leading-none"
-          >
-            0
-          </span>
-        </button>
-      </div>
-
-      <!-- Row 3: Quick Facet Chip Strip (Context-aware for Main Recipes vs Drinks) -->
-      <nav
-        id="quickChipStrip"
-        aria-label="Quick category filters"
-        class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5"
-      ></nav>
-    </div>
-  </header>
-
-  <!-- Main Content Area -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-6">
-
-    <!-- CATALOG VIEW (Shared structure for Main Recipes & Drinks) -->
-    <div id="catalogView">
-      <!-- Results Summary & Sort Controls -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <p id="resultsSummary" class="text-xs sm:text-sm font-medium text-[#B9A59B]">
-            Showing 0 recipes
-          </p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <label for="sortSelect" class="text-[11px] font-bold uppercase tracking-wider text-[#B9A59B]">
-            Sort:
-          </label>
-          <select
-            id="sortSelect"
-            class="rounded-xl border border-[#584137] bg-[#1B1411] px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-[#F7EFEA] focus:outline-none focus:border-[#D47A46] cursor-pointer"
-          >
-            <option value="title-asc">Title (A–Z)</option>
-            <option value="title-desc">Title (Z–A)</option>
-            <option value="season-desc">Newest Season (40 &rarr; 1)</option>
-            <option value="season-asc">Earliest Season (1 &rarr; 40)</option>
-            <option value="chef-asc">Chef (A–Z)</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Active Filter Pills -->
-      <div id="activeFiltersBar" class="hidden flex-wrap items-center gap-2 mb-5"></div>
-
-      <!-- Recipe / Drink Cards Grid -->
-      <section
-        id="catalogGrid"
-        aria-live="polite"
-        class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
-      ></section>
-
-      <!-- Empty State -->
-      <div
-        id="emptyState"
-        class="hidden rounded-2xl border border-[#3B2B24] bg-[#211814] p-10 text-center max-w-md mx-auto my-8"
-      >
-        <p id="emptyTitle" class="font-display text-xl font-bold text-[#F7EFEA]">
-          No items match your filters
-        </p>
-        <p class="text-sm text-[#B9A59B] mt-1.5">
-          Try clearing a filter pill or broadening your search term.
-        </p>
-        <button
-          id="emptyResetBtn"
-          type="button"
-          class="mt-4 rounded-xl bg-[#D47A46] hover:bg-[#E28B58] text-[#130E0C] text-sm font-bold px-4 py-2.5 transition cursor-pointer"
-        >
-          Clear All Filters
-        </button>
-      </div>
-    </div>
-
-    <!-- DEDICATED CHEFS ROSTER VIEW -->
-    <section id="chefsView" class="hidden space-y-6" aria-label="Chefs roster">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#3B2B24] pb-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-[#D47A46]">
-            Co-Hosts &amp; Ensemble
-          </span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#F7EFEA] mt-0.5">
-            The Kitchen Chefs
-          </h2>
-          <p class="text-xs sm:text-sm text-[#B9A59B] mt-1">
-            Inspect recipe counts across both <strong class="text-[#F7EFEA]">Main Recipes</strong> and <strong class="text-[#F7EFEA]">Drinks</strong>, then jump straight into any chef's collection.
-          </p>
-        </div>
-        <button
-          id="backToCatalogBtn"
-          type="button"
-          class="self-start sm:self-auto rounded-xl border border-[#584137] bg-[#261C17] hover:border-[#D47A46] text-[#F7EFEA] text-xs font-semibold px-3.5 py-2 transition cursor-pointer"
-        >
-          &larr; Back to Catalog
-        </button>
-      </div>
-
-      <div
-        id="chefsGrid"
-        class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
-      ></div>
-    </section>
-  </main>
-
-  <!-- Intelligent Filtering Slide-Out Drawer Backdrop -->
-  <div
-    id="drawerBackdrop"
-    class="drawer-backdrop hidden fixed inset-0 z-40 bg-black/65 opacity-0"
-    aria-hidden="true"
-  ></div>
-
-  <!-- Intelligent Filtering Slide-Out Drawer -->
-  <aside
-    id="megaDrawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="megaDrawerHeading"
-    class="drawer-panel fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#1B1411] border-l border-[#3B2B24] shadow-2xl translate-x-full flex flex-col"
-  >
-    <div class="px-5 py-4 bg-[#261C17] border-b border-[#3B2B24] flex items-center justify-between gap-3 shrink-0">
-      <div>
-        <h2 id="megaDrawerHeading" class="font-display text-xl font-bold text-[#F7EFEA]">
-          Intelligent Filtering
-        </h2>
-        <p id="drawerModeSubtitle" class="text-xs text-[#B9A59B] mt-0.5">
-          Filtering Main Recipes across 40 Seasons
-        </p>
-      </div>
-      <button
-        id="closeDrawerBtn"
-        type="button"
-        aria-label="Close filters drawer"
-        class="rounded-xl border border-[#584137] bg-[#30221C] hover:border-[#D47A46] text-[#F7EFEA] px-3 py-1.5 text-sm font-bold cursor-pointer"
-      >
-        &times;
-      </button>
-    </div>
-
-    <div id="drawerFacetsContainer" class="flex-1 overflow-y-auto px-5 py-5 space-y-5"></div>
-
-    <div class="px-5 py-3.5 bg-[#261C17] border-t border-[#3B2B24] flex items-center justify-between gap-3 shrink-0">
-      <button
-        id="drawerClearBtn"
-        type="button"
-        class="rounded-xl border border-[#584137] bg-[#211814] hover:border-[#D47A46] text-[#F7EFEA] text-sm font-semibold px-4 py-2 transition cursor-pointer"
-      >
-        Clear All
-      </button>
-      <button
-        id="drawerDoneBtn"
-        type="button"
-        class="rounded-xl bg-[#D47A46] hover:bg-[#E28B58] text-[#130E0C] text-sm font-bold px-5 py-2 transition cursor-pointer"
-      >
-        Apply &amp; Close
-      </button>
-    </div>
-  </aside>
-
-  <script>
-    /**
-     * Solitary chef codes mapped to local circular assets in assets/chefs/<code-lowercase>.png
-     */
-    const SOLITARY_CHEF_ASSETS = {
-      GZ: "./assets/chefs/gz.png",
-      MV: "./assets/chefs/mv.png",
-      KL: "./assets/chefs/kl.png",
-      SA: "./assets/chefs/sa.png",
-      AG: "./assets/chefs/ag.png",
-      JM: "./assets/chefs/jm.png",
-    };
-
-    const KITCHEN_FALLBACK_AVATAR = "./assets/chefs/kitchen.png";
-
-    /**
-     * Canonical Chef profiles across both Main Recipes and Drinks
-     */
-    const CHEF_PROFILES = [
-      {
-        code: "GZ",
-        name: "Geoffrey Zakarian",
-        avatar: "./assets/chefs/gz.png",
-        monogram: "GZ",
-        bio: "Iron Chef and longtime The Kitchen co-host known for classic technique, restaurant-grade sauces, and spirit-forward bar cart staples.",
-      },
-      {
-        code: "AG",
-        name: "Alex Guarnaschelli",
-        avatar: "./assets/chefs/ag.png",
-        monogram: "AG",
-        bio: "Chef, author, and The Kitchen co-host bringing bold, comforting classics and bright, well-balanced seasonal cocktails.",
-      },
-      {
-        code: "JM",
-        name: "Jeff Mauro",
-        avatar: "./assets/chefs/jm.png",
-        monogram: "JM",
-        bio: "Chicago-rooted host and sandwich king bringing big crowd-pleasing flavors, game-day spreads, and lively party pours.",
-      },
-      {
-        code: "KL",
-        name: "Katie Lee",
-        avatar: "./assets/chefs/kl.png",
-        monogram: "KL",
-        bio: "Host, author, and original The Kitchen co-host known for approachable entertaining dishes and crisp, coastal-inspired drinks.",
-      },
-      {
-        code: "SA",
-        name: "Sunny Anderson",
-        avatar: "./assets/chefs/sa.png",
-        monogram: "SA",
-        bio: "Self-taught cook, host, and original The Kitchen co-host bringing vibrant comfort food, brunch hits, and celebratory punches.",
-      },
-      {
-        code: "MV",
-        name: "Marcela Valladolid",
-        avatar: "./assets/chefs/mv.png",
-        monogram: "MV",
-        bio: "Chef, author, and original The Kitchen co-host (Seasons 1–13) highlighting bold Mexican and California flavors.",
-      },
-      {
-        code: "The Kitchen",
-        name: "The Kitchen",
-        avatar: KITCHEN_FALLBACK_AVATAR,
-        monogram: "TK",
-        bio: "Ensemble and show-wide kitchen creations developed for holiday tables, potlucks, and group entertaining.",
-      },
-    ];
-
-    const CHEF_NAMES = CHEF_PROFILES.reduce((acc, profile) => {
-      acc[profile.code] = profile.name;
-      return acc;
-    }, {});
-
-    function isSolitaryChefCode(code) {
-      const cleaned = String(code || "").trim().toUpperCase();
-      return Object.prototype.hasOwnProperty.call(SOLITARY_CHEF_ASSETS, cleaned);
+    .brand-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text);
     }
 
-    function getChefAvatarUrl(code) {
-      const cleaned = String(code || "").trim().toUpperCase();
-      return isSolitaryChefCode(cleaned) ? SOLITARY_CHEF_ASSETS[cleaned] : KITCHEN_FALLBACK_AVATAR;
+    .brand-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
-    function getMonogramText(codeOrName) {
-      const cleaned = String(codeOrName || "").trim();
-      if (!cleaned) return "TK";
-      if (cleaned.length <= 2) return cleaned.toUpperCase();
-      const parts = cleaned.split(/\s+/).filter(Boolean);
-      if (parts.length >= 2) {
-        return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
-      }
-      return cleaned.slice(0, 2).toUpperCase();
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 0.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 0.2rem;
     }
 
-    /**
-     * Render circular chef portrait with border-radius: 50%, object-fit: cover,
-     * and Culinary Copper monogram badge fallback on onerror.
-     */
-    function renderChefAvatarHtml(code, displayName, sizeClass = "w-10 h-10", textClass = "text-xs") {
-      const avatarUrl = getChefAvatarUrl(code);
-      const monogram = getMonogramText(code || displayName);
-      return `
-        <span class="relative inline-flex ${sizeClass} shrink-0 items-center justify-center">
-          <img
-            src="${escapeHtml(avatarUrl)}"
-            alt="${escapeHtml(displayName)}"
-            style="border-radius: 50%; object-fit: cover;"
-            class="chef-avatar ${sizeClass} w-full h-full border border-[#D47A46]/60 bg-[#30221C] block"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('inline-flex');"
-          />
-          <span
-            aria-hidden="true"
-            style="border-radius: 50%;"
-            class="hidden ${sizeClass} w-full h-full items-center justify-center bg-gradient-to-br from-[#3B281E] to-[#261A14] text-[#F2B880] border border-[#D47A46]/70 font-bold ${textClass} select-none tracking-wide"
-          >
-            ${escapeHtml(monogram)}
-          </span>
-        </span>
-      `;
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
     }
 
-    function getChefFullName(code) {
-      const cleaned = String(code || "").trim();
-      if (!cleaned) return "The Kitchen";
-      if (!isSolitaryChefCode(cleaned)) {
-        const matched = CHEF_PROFILES.find(
-          (p) => p.code.toLowerCase() === cleaned.toLowerCase() || p.name.toLowerCase() === cleaned.toLowerCase()
-        );
-        return matched ? matched.name : "The Kitchen";
-      }
-      return CHEF_NAMES[cleaned.toUpperCase()] || cleaned;
+    .nav-tab:hover {
+      color: var(--text);
     }
 
-    /**
-     * Mode configurations defining subtitles, search placeholders, quick chips, and Intelligent Filtering facets
-     */
-    const MODE_CONFIG = {
-      main: {
-        label: "Main Recipes",
-        subtitle: "~1,800 Food Recipes • 40 Seasons",
-        drawerSubtitle: "Filtering Main Recipes across 40 Seasons",
-        searchPlaceholder: "Search ~1,800 recipes by dish, menu category, subtype, meal, protein, or chef...",
-        quickFacet: "Menu_Cat",
-        quickChips: ["Mains", "Appetizers", "Sides", "Desserts", "Breakfast & Brunch", "Salads", "Sandwiches"],
-        facets: [
-          { key: "Menu_Cat", label: "Menu Category" },
-          { key: "Subtype", label: "Subtype" },
-          { key: "Meal", label: "Meal" },
-          { key: "Protein", label: "Protein" },
-          { key: "Region", label: "Region" },
-          { key: "Season", label: "Season" },
-          { key: "Occasion", label: "Occasion" },
-          { key: "Chef", label: "Chef" },
-        ],
-      },
-      drinks: {
-        label: "Drinks",
-        subtitle: "267 Cocktail Recipes • 40 Seasons",
-        drawerSubtitle: "Filtering Drinks & Cocktails across 40 Seasons",
-        searchPlaceholder: "Search 267 drinks by cocktail title, base spirit, modifier, format, flavor, or chef...",
-        quickFacet: "Type",
-        quickChips: ["Margarita", "Old Fashioned", "Spritz", "Martini", "Punch", "Sangria", "Sour", "Mojito"],
-        facets: [
-          { key: "Base Spirit", label: "Base Spirit" },
-          { key: "Modifier", label: "Modifier" },
-          { key: "Format", label: "Format" },
-          { key: "Type", label: "Cocktail Type" },
-          { key: "Flavor Profile", label: "Flavor Profile" },
-          { key: "Occasion", label: "Occasion / Season" },
-          { key: "Chef", label: "Chef" },
-        ],
-      },
-    };
-
-    /**
-     * Realistic Main Recipes sample dataset from The Kitchen (~1,800 catalog representation)
-     */
-    const SAMPLE_MAIN_RECIPES = [
-      {
-        id: "main-1",
-        Season: 37,
-        Episode: 8,
-        title: "Cast-Iron Seared Ribeye with Herb Compound Butter",
-        Menu_Cat: "Mains",
-        Subtype: "Steak & Chops",
-        Meal: "Dinner",
-        Protein: "Beef",
-        Region: "American",
-        Occasion: "Date Night, Sunday Supper",
-        Chef: "GZ",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "main-2",
-        Season: 34,
-        Episode: 11,
-        title: "Crispy Calabrian Chili & Honey Chicken Thighs",
-        Menu_Cat: "Mains",
-        Subtype: "Roast Poultry",
-        Meal: "Dinner",
-        Protein: "Chicken",
-        Region: "Italian",
-        Occasion: "Weeknight, Entertaining",
-        Chef: "AG",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "main-3",
-        Season: 32,
-        Episode: 2,
-        title: "Chicago-Style Italian Beef & Giardiniera Hoagie",
-        Menu_Cat: "Sandwiches",
-        Subtype: "Hot Sub",
-        Meal: "Lunch, Dinner",
-        Protein: "Beef",
-        Region: "Midwestern",
-        Occasion: "Game Day, Casual",
-        Chef: "JM",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "main-4",
-        Season: 35,
-        Episode: 6,
-        title: "Lemon Ricotta Pancakes with Warm Berry Compote",
-        Menu_Cat: "Breakfast & Brunch",
-        Subtype: "Griddle",
-        Meal: "Breakfast, Brunch",
-        Protein: "Vegetarian",
-        Region: "American",
-        Occasion: "Weekend Brunch, Mother's Day",
-        Chef: "KL",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "main-5",
-        Season: 30,
-        Episode: 14,
-        title: "Smoky Gouda & Bacon Skillet Mac and Cheese",
-        Menu_Cat: "Sides",
-        Subtype: "Baked Pasta",
-        Meal: "Dinner",
-        Protein: "Pork",
-        Region: "Southern",
-        Occasion: "Holiday, Potluck",
-        Chef: "SA",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "main-6",
-        Season: 12,
-        Episode: 9,
-        title: "Chipotle Lime Carnitas Tacos with Pickled Red Onions",
-        Menu_Cat: "Mains",
-        Subtype: "Tacos",
-        Meal: "Dinner",
-        Protein: "Pork",
-        Region: "Mexican",
-        Occasion: "Fiesta, Casual",
-        Chef: "MV",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "main-7",
-        Season: 38,
-        Episode: 3,
-        title: "Burrata, Charred Peach & Prosciutto Crostini Platter",
-        Menu_Cat: "Appetizers",
-        Subtype: "Crostini & Dips",
-        Meal: "Appetizer",
-        Protein: "Pork",
-        Region: "Mediterranean",
-        Occasion: "Cocktail Hour, Summer Party",
-        Chef: "The Kitchen",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "main-8",
-        Season: 29,
-        Episode: 12,
-        title: "Salted Dark Chocolate & Espresso Tart",
-        Menu_Cat: "Desserts",
-        Subtype: "Tarts & Pies",
-        Meal: "Dessert",
-        Protein: "Vegetarian",
-        Region: "French",
-        Occasion: "Dinner Party, Holiday",
-        Chef: "",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-    ];
-
-    /**
-     * Realistic Drinks sample dataset from The Kitchen (267 Cocktails catalog representation)
-     */
-    const SAMPLE_DRINKS = [
-      {
-        id: "drink-1",
-        Season: 36,
-        Episode: 12,
-        title: "Charred Orange & Maple Old Fashioned",
-        "Base Spirit": "Bourbon",
-        Modifier: "Maple Syrup",
-        Type: "Old Fashioned",
-        Format: "Single Cocktail",
-        "Flavor Profile": "Spirit-Forward, Citrus, Warming",
-        Occasion: "Evening, Fall & Winter",
-        Chef: "GZ",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "drink-2",
-        Season: 24,
-        Episode: 4,
-        title: "Grapefruit & Aperol Prosecco Spritz",
-        "Base Spirit": "Sparkling Wine",
-        Modifier: "Aperol",
-        Type: "Spritz",
-        Format: "Single Cocktail",
-        "Flavor Profile": "Bitter, Citrus, Effervescent",
-        Occasion: "Brunch, Spring & Summer",
-        Chef: "AG",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "drink-3",
-        Season: 29,
-        Episode: 14,
-        title: "Pineapple Jalapeño Margarita",
-        "Base Spirit": "Tequila",
-        Modifier: "Triple Sec",
-        Type: "Margarita",
-        Format: "Single Cocktail",
-        "Flavor Profile": "Spicy, Tart, Tropical",
-        Occasion: "Party, Summer",
-        Chef: "JM",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "drink-4",
-        Season: 33,
-        Episode: 7,
-        title: "Coastal Lemon & Elderflower Martini",
-        "Base Spirit": "Gin",
-        Modifier: "Elderflower Liqueur",
-        Type: "Martini",
-        Format: "Single Cocktail",
-        "Flavor Profile": "Floral, Crisp, Citrus",
-        Occasion: "Cocktail Hour, Spring",
-        Chef: "KL",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "drink-5",
-        Season: 32,
-        Episode: 6,
-        title: "Peach Bellini Brunch Punch",
-        "Base Spirit": "Sparkling Wine",
-        Modifier: "Peach Schnapps",
-        Type: "Punch",
-        Format: "Pitcher / Punch",
-        "Flavor Profile": "Fruity, Sweet, Effervescent",
-        Occasion: "Brunch, Celebration",
-        Chef: "SA",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "drink-6",
-        Season: 10,
-        Episode: 3,
-        title: "Hibiscus & Mezcal Margarita",
-        "Base Spirit": "Mezcal",
-        Modifier: "Orange Liqueur",
-        Type: "Margarita",
-        Format: "Single Cocktail",
-        "Flavor Profile": "Smoky, Tart, Floral",
-        Occasion: "Cocktail Hour, Summer",
-        Chef: "MV",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "drink-7",
-        Season: 30,
-        Episode: 6,
-        title: "Spiced Red Wine & Citrus Sangria",
-        "Base Spirit": "Red Wine",
-        Modifier: "Brandy",
-        Type: "Sangria",
-        Format: "Pitcher / Punch",
-        "Flavor Profile": "Fruity, Spiced, Rich",
-        Occasion: "Holiday, Fall & Winter",
-        Chef: "The Kitchen",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-      {
-        id: "drink-8",
-        Season: 28,
-        Episode: 11,
-        title: "Blackberry Lime Rum Mojito",
-        "Base Spirit": "White Rum",
-        Modifier: "Simple Syrup",
-        Type: "Mojito",
-        Format: "Single Cocktail",
-        "Flavor Profile": "Herbal, Fruity, Refreshing",
-        Occasion: "Poolside, Summer",
-        Chef: "",
-        link: "https://www.foodnetwork.com/shows/the-kitchen",
-      },
-    ];
-
-    /**
-     * Central Application State
-     */
-    const state = {
-      mode: "main", // "main" | "drinks"
-      chefsViewOpen: false,
-      search: "",
-      sort: "title-asc",
-      filtersByMode: {
-        main: {},
-        drinks: {},
-      },
-    };
-
-    /**
-     * Initialize empty filter sets for each mode's facets
-     */
-    function initFilterSets() {
-      Object.keys(MODE_CONFIG).forEach((modeKey) => {
-        MODE_CONFIG[modeKey].facets.forEach((facet) => {
-          state.filtersByMode[modeKey][facet.key] = new Set();
-        });
-      });
+    .nav-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
     }
 
-    function escapeHtml(text) {
-      if (text === null || text === undefined) return "";
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    .nav-count {
+      font-size: 0.74rem;
+      opacity: 0.85;
+      font-weight: 700;
     }
 
-    function splitTags(val) {
-      if (!val) return [];
-      return String(val)
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
     }
 
-    function getActiveDataset() {
-      return state.mode === "main" ? SAMPLE_MAIN_RECIPES : SAMPLE_DRINKS;
-    }
-
-    function getNormalizedChefCode(rawChef) {
-      const cleaned = String(rawChef || "").trim();
-      return isSolitaryChefCode(cleaned) ? cleaned.toUpperCase() : "The Kitchen";
-    }
-
-    function getItemFacetValues(item, facetKey) {
-      if (facetKey === "Chef") {
-        return [getNormalizedChefCode(item.Chef)];
-      }
-      if (facetKey === "Season") {
-        return item.Season ? [`Season ${item.Season}`] : [];
-      }
-      return splitTags(item[facetKey]);
-    }
-
-    function getFacetOptions(facetKey) {
-      const dataset = getActiveDataset();
-      const set = new Set();
-      dataset.forEach((item) => {
-        getItemFacetValues(item, facetKey).forEach((val) => set.add(val));
-      });
-      if (facetKey === "Chef") {
-        CHEF_PROFILES.forEach((p) => set.add(p.code));
-      }
-      const list = Array.from(set);
-      if (facetKey === "Chef") {
-        return list.sort((a, b) => getChefFullName(a).localeCompare(getChefFullName(b)));
-      }
-      if (facetKey === "Season") {
-        return list.sort((a, b) => parseInt(b.replace(/\D/g, ""), 10) - parseInt(a.replace(/\D/g, ""), 10));
-      }
-      return list.sort((a, b) => a.localeCompare(b));
-    }
-
-    /**
-     * Switch seamlessly between Main Recipes and Drinks mode
-     */
-    function setCatalogMode(nextMode) {
-      if (nextMode !== "main" && nextMode !== "drinks") return;
-      state.mode = nextMode;
-      state.chefsViewOpen = false;
-
-      const isMain = nextMode === "main";
-      const mainBtn = document.getElementById("modeMainBtn");
-      const drinksBtn = document.getElementById("modeDrinksBtn");
-      const chefsBtn = document.getElementById("toggleChefsBtn");
-
-      mainBtn.setAttribute("aria-pressed", String(isMain));
-      drinksBtn.setAttribute("aria-pressed", String(!isMain));
-
-      mainBtn.className = isMain
-        ? "mode-pill-btn flex-1 sm:flex-initial rounded-lg px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap"
-        : "mode-pill-btn flex-1 sm:flex-initial rounded-lg px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-bold text-[#B9A59B] hover:text-[#F7EFEA] transition-all cursor-pointer whitespace-nowrap";
-
-      drinksBtn.className = !isMain
-        ? "mode-pill-btn flex-1 sm:flex-initial rounded-lg px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap"
-        : "mode-pill-btn flex-1 sm:flex-initial rounded-lg px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-bold text-[#B9A59B] hover:text-[#F7EFEA] transition-all cursor-pointer whitespace-nowrap";
-
-      chefsBtn.setAttribute("aria-pressed", "false");
-      chefsBtn.className =
-        "inline-flex items-center gap-1.5 rounded-xl border border-[#584137] bg-[#261C17] hover:border-[#D47A46] text-[#F7EFEA] px-3 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0";
-
-      const cfg = MODE_CONFIG[nextMode];
-      document.getElementById("modeSubtitle").textContent = cfg.subtitle;
-      document.getElementById("drawerModeSubtitle").textContent = cfg.drawerSubtitle;
-      document.getElementById("searchInput").placeholder = cfg.searchPlaceholder;
-
-      document.getElementById("catalogView").classList.remove("hidden");
-      document.getElementById("chefsView").classList.add("hidden");
-      document.getElementById("catalogToolbar").classList.remove("hidden");
-      document.getElementById("quickChipStrip").classList.remove("hidden");
-
-      renderAll();
-    }
-
-    /**
-     * Toggle Chefs Roster view on/off
-     */
-    function toggleChefsView(forceState) {
-      state.chefsViewOpen = typeof forceState === "boolean" ? forceState : !state.chefsViewOpen;
-
-      const chefsBtn = document.getElementById("toggleChefsBtn");
-      chefsBtn.setAttribute("aria-pressed", String(state.chefsViewOpen));
-      chefsBtn.className = state.chefsViewOpen
-        ? "inline-flex items-center gap-1.5 rounded-xl border border-[#D47A46] bg-[#30221C] text-[#F2B880] px-3 py-2 text-xs sm:text-sm font-bold transition cursor-pointer shrink-0 shadow-sm"
-        : "inline-flex items-center gap-1.5 rounded-xl border border-[#584137] bg-[#261C17] hover:border-[#D47A46] text-[#F7EFEA] px-3 py-2 text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0";
-
-      document.getElementById("catalogView").classList.toggle("hidden", state.chefsViewOpen);
-      document.getElementById("chefsView").classList.toggle("hidden", !state.chefsViewOpen);
-      document.getElementById("catalogToolbar").classList.toggle("hidden", state.chefsViewOpen);
-      document.getElementById("quickChipStrip").classList.toggle("hidden", state.chefsViewOpen);
-
-      if (state.chefsViewOpen) {
-        setDrawerOpen(false);
-        renderChefsRoster();
-      } else {
-        renderAll();
-      }
-    }
-
-    /**
-     * Jump from a Chef profile directly into either Main Recipes or Drinks filtered to that chef
-     */
-    function openChefInMode(chefCode, targetMode) {
-      setCatalogMode(targetMode);
-      const modeFilters = state.filtersByMode[targetMode];
-      Object.keys(modeFilters).forEach((k) => modeFilters[k].clear());
-      modeFilters.Chef.add(chefCode);
-      renderAll();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    /**
-     * Render quick horizontal facet strip for the active mode
-     */
-    function renderQuickChipStrip() {
-      const strip = document.getElementById("quickChipStrip");
-      strip.innerHTML = "";
-
-      const cfg = MODE_CONFIG[state.mode];
-      const activeSet = state.filtersByMode[state.mode][cfg.quickFacet];
-      const isAll = activeSet.size === 0;
-
-      const allBtn = document.createElement("button");
-      allBtn.type = "button";
-      allBtn.textContent = state.mode === "main" ? "All Dishes" : "All Drinks";
-      allBtn.className = `rounded-full px-3 py-1 text-xs font-semibold border transition cursor-pointer shrink-0 ${
-        isAll
-          ? "bg-[#D47A46] text-[#130E0C] border-[#D47A46] font-bold"
-          : "bg-[#211814] text-[#B9A59B] border-[#3B2B24] hover:border-[#D47A46] hover:text-[#F7EFEA]"
-      }`;
-      allBtn.addEventListener("click", () => {
-        activeSet.clear();
-        renderAll();
-      });
-      strip.appendChild(allBtn);
-
-      cfg.quickChips.forEach((chipLabel) => {
-        const isSelected = activeSet.size === 1 && activeSet.has(chipLabel);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = chipLabel;
-        btn.className = `rounded-full px-3 py-1 text-xs font-semibold border transition cursor-pointer shrink-0 ${
-          isSelected
-            ? "bg-[#D47A46] text-[#130E0C] border-[#D47A46] font-bold"
-            : "bg-[#211814] text-[#B9A59B] border-[#3B2B24] hover:border-[#D47A46] hover:text-[#F7EFEA]"
-        }`;
-        btn.addEventListener("click", () => {
-          if (isSelected) {
-            activeSet.clear();
-          } else {
-            activeSet.clear();
-            activeSet.add(chipLabel);
-          }
-          renderAll();
-        });
-        strip.appendChild(btn);
-      });
-    }
-
-    /**
-     * Render mode-specific facets inside the Intelligent Filtering drawer
-     */
-    function renderDrawerFacets() {
-      const container = document.getElementById("drawerFacetsContainer");
-      container.innerHTML = "";
-
-      const cfg = MODE_CONFIG[state.mode];
-      const modeFilters = state.filtersByMode[state.mode];
-
-      cfg.facets.forEach((facet, idx) => {
-        const section = document.createElement("div");
-        if (idx > 0) section.className = "pt-4 border-t border-[#3B2B24]";
-
-        const heading = document.createElement("h3");
-        heading.className = "text-xs font-bold uppercase tracking-wider text-[#F2B880] mb-2";
-        heading.textContent = facet.label;
-        section.appendChild(heading);
-
-        const pillWrap = document.createElement("div");
-        pillWrap.className = "flex flex-wrap gap-1.5";
-
-        const options = getFacetOptions(facet.key);
-        const selectedSet = modeFilters[facet.key];
-
-        options.forEach((opt) => {
-          const isSelected = selectedSet.has(opt);
-          const displayLabel = facet.key === "Chef" ? getChefFullName(opt) : opt;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = displayLabel;
-          btn.className = `rounded-full px-3 py-1 text-xs font-semibold border transition cursor-pointer ${
-            isSelected
-              ? "bg-[#D47A46] text-[#130E0C] border-[#D47A46] font-bold"
-              : "bg-[#261C17] text-[#F7EFEA] border-[#3B2B24] hover:border-[#D47A46]"
-          }`;
-          btn.addEventListener("click", () => {
-            if (selectedSet.has(opt)) {
-              selectedSet.delete(opt);
-            } else {
-              selectedSet.add(opt);
-            }
-            renderAll();
-          });
-          pillWrap.appendChild(btn);
-        });
-
-        section.appendChild(pillWrap);
-        container.appendChild(section);
-      });
-    }
-
-    /**
-     * Render removable active filter pills & update header badge count
-     */
-    function renderActiveFiltersBar() {
-      const bar = document.getElementById("activeFiltersBar");
-      const badge = document.getElementById("headerFilterBadge");
-      bar.innerHTML = "";
-
-      const cfg = MODE_CONFIG[state.mode];
-      const modeFilters = state.filtersByMode[state.mode];
-      let activeCount = 0;
-
-      cfg.facets.forEach((facet) => {
-        const selectedSet = modeFilters[facet.key];
-        selectedSet.forEach((val) => {
-          activeCount++;
-          const displayLabel = facet.key === "Chef" ? getChefFullName(val) : val;
-          const pill = document.createElement("span");
-          pill.className =
-            "inline-flex items-center gap-1.5 rounded-full bg-[#30221C] border border-[#D47A46]/60 text-[#F2B880] text-xs font-semibold pl-3 pr-1.5 py-1";
-          pill.innerHTML = `
-            <span>${escapeHtml(facet.label)}: ${escapeHtml(displayLabel)}</span>
-            <button
-              type="button"
-              aria-label="Remove ${escapeHtml(facet.label)} ${escapeHtml(displayLabel)}"
-              class="w-4 h-4 rounded-full inline-flex items-center justify-center hover:bg-[#D47A46] hover:text-[#130E0C] transition cursor-pointer font-bold"
-            >
-              &times;
-            </button>
-          `;
-          pill.querySelector("button").addEventListener("click", () => {
-            selectedSet.delete(val);
-            renderAll();
-          });
-          bar.appendChild(pill);
-        });
-      });
-
-      badge.textContent = String(activeCount);
-
-      if (activeCount > 0) {
-        const clearBtn = document.createElement("button");
-        clearBtn.type = "button";
-        clearBtn.textContent = "Clear All";
-        clearBtn.className =
-          "text-xs font-bold text-[#D47A46] hover:text-[#E28B58] underline underline-offset-2 ml-1 cursor-pointer";
-        clearBtn.addEventListener("click", clearAllFilters);
-        bar.appendChild(clearBtn);
-        bar.classList.remove("hidden");
-        bar.classList.add("flex");
-      } else {
-        bar.classList.add("hidden");
-        bar.classList.remove("flex");
-      }
-    }
-
-    /**
-     * Filter and sort active dataset
-     */
-    function getFilteredItems() {
-      const dataset = getActiveDataset();
-      const query = state.search.trim().toLowerCase();
-      const cfg = MODE_CONFIG[state.mode];
-      const modeFilters = state.filtersByMode[state.mode];
-
-      const filtered = dataset.filter((item) => {
-        if (query) {
-          const chefCode = getNormalizedChefCode(item.Chef);
-          const chefName = getChefFullName(item.Chef);
-          const searchable = [
-            item.title,
-            chefCode,
-            chefName,
-            item.Menu_Cat,
-            item.Subtype,
-            item.Meal,
-            item.Protein,
-            item.Region,
-            item["Base Spirit"],
-            item.Modifier,
-            item.Type,
-            item.Format,
-            item["Flavor Profile"],
-            item.Occasion,
-          ]
-            .filter(Boolean)
-            .join(" ")
-            .toLowerCase();
-
-          if (!searchable.includes(query)) return false;
-        }
-
-        for (const facet of cfg.facets) {
-          const selected = modeFilters[facet.key];
-          if (selected && selected.size > 0) {
-            const values = getItemFacetValues(item, facet.key);
-            if (!values.some((v) => selected.has(v))) return false;
-          }
-        }
-
-        return true;
-      });
-
-      return filtered.sort((a, b) => {
-        switch (state.sort) {
-          case "title-desc":
-            return b.title.localeCompare(a.title);
-          case "season-desc":
-            return b.Season - a.Season || b.Episode - a.Episode || a.title.localeCompare(b.title);
-          case "season-asc":
-            return a.Season - b.Season || a.Episode - b.Episode || a.title.localeCompare(b.title);
-          case "chef-asc":
-            return getChefFullName(a.Chef).localeCompare(getChefFullName(b.Chef)) || a.title.localeCompare(b.title);
-          case "title-asc":
-          default:
-            return a.title.localeCompare(b.title);
-        }
-      });
-    }
-
-    /**
-     * Render Main Recipes or Drinks cards focused cleanly on stored metadata
-     */
-    function renderCatalogCards() {
-      const items = getFilteredItems();
-      const dataset = getActiveDataset();
-      const grid = document.getElementById("catalogGrid");
-      const emptyState = document.getElementById("emptyState");
-      const summary = document.getElementById("resultsSummary");
-      const modeNoun = state.mode === "main" ? "recipes" : "drinks";
-
-      summary.textContent = `Showing ${items.length} of ${dataset.length} sample ${modeNoun}`;
-
-      if (items.length === 0) {
-        grid.innerHTML = "";
-        document.getElementById("emptyTitle").textContent =
-          state.mode === "main" ? "No recipes match your filters" : "No drinks match your filters";
-        emptyState.classList.remove("hidden");
-        return;
-      }
-
-      emptyState.classList.add("hidden");
-
-      grid.innerHTML = items
-        .map((item) => {
-          const seLabel = `Season ${item.Season} • Episode ${item.Episode}`;
-          const chefCode = getNormalizedChefCode(item.Chef);
-          const chefName = getChefFullName(item.Chef);
-
-          const primaryBadge = state.mode === "main" ? item.Menu_Cat : item.Type;
-          const secondaryBadge = state.mode === "main" ? item.Meal : item.Format;
-          const subTags =
-            state.mode === "main"
-              ? [item.Subtype, item.Protein, item.Region].filter(Boolean)
-              : [item["Base Spirit"], item.Modifier].filter(Boolean);
-
-          const metadataDetails =
-            state.mode === "main"
-              ? `
-                <div class="rounded-xl bg-[#130E0C]/75 border border-[#3B2B24] px-3.5 py-2.5 text-xs space-y-1">
-                  <p class="text-[#B9A59B] truncate">
-                    <strong class="text-[#F2B880] font-semibold">Course &amp; Style:</strong>
-                    ${escapeHtml([item.Menu_Cat, item.Subtype].filter(Boolean).join(" • ") || "Classic")}
-                  </p>
-                  <p class="text-[#B9A59B] truncate">
-                    <strong class="text-[#F2B880] font-semibold">Occasion:</strong>
-                    ${escapeHtml(item.Occasion || "Anytime")}
-                  </p>
-                </div>
-              `
-              : `
-                <div class="rounded-xl bg-[#130E0C]/75 border border-[#3B2B24] px-3.5 py-2.5 text-xs space-y-1">
-                  <p class="text-[#B9A59B] truncate">
-                    <strong class="text-[#F2B880] font-semibold">Flavor Profile:</strong>
-                    ${escapeHtml(item["Flavor Profile"] || "Balanced")}
-                  </p>
-                  <p class="text-[#B9A59B] truncate">
-                    <strong class="text-[#F2B880] font-semibold">Occasion:</strong>
-                    ${escapeHtml(item.Occasion || "Anytime")}
-                  </p>
-                </div>
-              `;
-
-          return `
-            <article class="catalog-card rounded-2xl border border-[#3B2B24] hover:border-[#D47A46] p-5 flex flex-col justify-between gap-4 transition shadow-md">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-[#D47A46]">
-                  <span>${escapeHtml(seLabel)}</span>
-                  <span class="rounded-full bg-[#30221C] border border-[#584137] text-[#F2B880] px-2.5 py-0.5 normal-case tracking-normal font-semibold shrink-0">
-                    ${escapeHtml(secondaryBadge || "Featured")}
-                  </span>
-                </div>
-
-                <h2 class="font-display text-lg sm:text-xl font-bold text-[#F7EFEA] leading-snug">
-                  ${escapeHtml(item.title)}
-                </h2>
-
-                <div class="flex flex-wrap gap-1.5">
-                  ${
-                    primaryBadge
-                      ? `<span class="rounded-lg bg-[#D47A46] text-[#130E0C] text-xs font-bold px-2.5 py-0.5">${escapeHtml(
-                          primaryBadge
-                        )}</span>`
-                      : ""
-                  }
-                  ${subTags
-                    .map(
-                      (tag) =>
-                        `<span class="rounded-lg bg-[#30221C] text-[#F7EFEA] border border-[#3B2B24] text-xs font-semibold px-2.5 py-0.5">${escapeHtml(
-                          tag
-                        )}</span>`
-                    )
-                    .join("")}
-                </div>
-
-                ${metadataDetails}
-              </div>
-
-              <div class="pt-3 border-t border-[#3B2B24] flex items-center justify-between gap-2 text-xs">
-                <button
-                  type="button"
-                  data-chef-filter="${escapeHtml(chefCode)}"
-                  title="Filter ${escapeHtml(MODE_CONFIG[state.mode].label)} by ${escapeHtml(chefName)}"
-                  class="chef-filter-btn inline-flex items-center gap-2 font-semibold text-[#F7EFEA] hover:text-[#D47A46] text-left transition cursor-pointer min-w-0"
-                >
-                  ${renderChefAvatarHtml(item.Chef, chefName, "w-7 h-7", "text-[10px]")}
-                  <span class="truncate">${escapeHtml(chefName)}</span>
-                </button>
-
-                <a
-                  href="${escapeHtml(item.link || "https://www.foodnetwork.com/shows/the-kitchen")}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-bold text-[#D47A46] hover:text-[#E28B58] underline underline-offset-2 shrink-0"
-                >
-                  View Recipe &nearr;
-                </a>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-
-      grid.querySelectorAll(".chef-filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const code = btn.getAttribute("data-chef-filter");
-          const modeFilters = state.filtersByMode[state.mode];
-          modeFilters.Chef.clear();
-          modeFilters.Chef.add(code);
-          renderAll();
-        });
-      });
-    }
-
-    /**
-     * Render Chefs Roster View with circular avatars and per-mode recipe counts
-     */
-    function renderChefsRoster() {
-      const grid = document.getElementById("chefsGrid");
-      if (!grid) return;
-
-      grid.innerHTML = CHEF_PROFILES.map((profile) => {
-        const mainMatches = SAMPLE_MAIN_RECIPES.filter(
-          (r) => getNormalizedChefCode(r.Chef).toLowerCase() === profile.code.toLowerCase()
-        );
-        const drinkMatches = SAMPLE_DRINKS.filter(
-          (d) => getNormalizedChefCode(d.Chef).toLowerCase() === profile.code.toLowerCase()
-        );
-
-        return `
-          <article class="catalog-card rounded-2xl border border-[#3B2B24] hover:border-[#D47A46] p-5 flex flex-col justify-between gap-4 transition shadow-md">
-            <div class="space-y-3.5">
-              <div class="flex items-center gap-3.5">
-                ${renderChefAvatarHtml(profile.code, profile.name, "w-14 h-14", "text-sm")}
-                <div class="min-w-0">
-                  <h3 class="font-display text-xl font-bold text-[#F7EFEA] leading-tight truncate">
-                    ${escapeHtml(profile.name)}
-                  </h3>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#D47A46]">
-                    ${profile.code === profile.name ? "Ensemble & Unassigned" : `Code: ${escapeHtml(profile.code)}`}
-                  </span>
-                </div>
-              </div>
-
-              <p class="text-xs sm:text-sm text-[#B9A59B] leading-relaxed">
-                ${escapeHtml(profile.bio)}
-              </p>
-
-              <div class="grid grid-cols-2 gap-2 pt-1">
-                <div class="rounded-xl bg-[#130E0C]/80 border border-[#3B2B24] px-3 py-2">
-                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[#8C776D]">
-                    Main Recipes
-                  </span>
-                  <span class="font-display text-lg font-bold text-[#F7EFEA]">
-                    ${mainMatches.length}
-                  </span>
-                </div>
-                <div class="rounded-xl bg-[#130E0C]/80 border border-[#3B2B24] px-3 py-2">
-                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[#8C776D]">
-                    Drinks
-                  </span>
-                  <span class="font-display text-lg font-bold text-[#F2B880]">
-                    ${drinkMatches.length}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-[#3B2B24] grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                data-chef-code="${escapeHtml(profile.code)}"
-                data-target-mode="main"
-                class="chef-jump-btn rounded-xl bg-[#30221C] hover:bg-[#3E2C24] border border-[#584137] hover:border-[#D47A46] text-[#F7EFEA] text-xs font-bold py-2 px-3 transition cursor-pointer"
-              >
-                Main Recipes (${mainMatches.length})
-              </button>
-              <button
-                type="button"
-                data-chef-code="${escapeHtml(profile.code)}"
-                data-target-mode="drinks"
-                class="chef-jump-btn rounded-xl bg-[#D47A46] hover:bg-[#E28B58] text-[#130E0C] text-xs font-bold py-2 px-3 transition cursor-pointer"
-              >
-                Drinks (${drinkMatches.length})
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      grid.querySelectorAll(".chef-jump-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const code = btn.getAttribute("data-chef-code");
-          const targetMode = btn.getAttribute("data-target-mode");
-          openChefInMode(code, targetMode);
-        });
-      });
-    }
-
-    function renderAll() {
-      renderQuickChipStrip();
-      renderDrawerFacets();
-      renderActiveFiltersBar();
-      renderCatalogCards();
-      if (state.chefsViewOpen) {
-        renderChefsRoster();
-      }
-    }
-
-    function clearAllFilters() {
-      state.search = "";
-      const searchInput = document.getElementById("searchInput");
-      searchInput.value = "";
-      document.getElementById("clearSearchBtn").classList.add("hidden");
-
-      const modeFilters = state.filtersByMode[state.mode];
-      Object.keys(modeFilters).forEach((key) => modeFilters[key].clear());
-
-      renderAll();
-    }
-
-    function setDrawerOpen(open) {
-      const drawer = document.getElementById("megaDrawer");
-      const backdrop = document.getElementById("drawerBackdrop");
-
-      if (open) {
-        renderDrawerFacets();
-        backdrop.classList.remove("hidden");
-        drawer.classList.remove("translate-x-full");
-        requestAnimationFrame(() => backdrop.classList.remove("opacity-0"));
-      } else {
-        backdrop.classList.add("opacity-0");
-        drawer.classList.add("translate-x-full");
-        setTimeout(() => backdrop.classList.add("hidden"), 240);
-      }
-    }
-
-    function init() {
-      initFilterSets();
-
-      document.getElementById("modeMainBtn").addEventListener("click", () => setCatalogMode("main"));
-      document.getElementById("modeDrinksBtn").addEventListener("click", () => setCatalogMode("drinks"));
-      document.getElementById("toggleChefsBtn").addEventListener("click", () => toggleChefsView());
-      document.getElementById("backToCatalogBtn").addEventListener("click", () => toggleChefsView(false));
-
-      const searchInput = document.getElementById("searchInput");
-      const clearSearchBtn = document.getElementById("clearSearchBtn");
-
-      searchInput.addEventListener("input", (e) => {
-        state.search = e.target.value;
-        clearSearchBtn.classList.toggle("hidden", state.search.trim().length === 0);
-        renderCatalogCards();
-      });
-
-      clearSearchBtn.addEventListener("click", () => {
-        state.search = "";
-        searchInput.value = "";
-        clearSearchBtn.classList.add("hidden");
-        renderCatalogCards();
-        searchInput.focus();
-      });
-
-      document.getElementById("sortSelect").addEventListener("change", (e) => {
-        state.sort = e.target.value;
-        renderCatalogCards();
-      });
-
-      document.getElementById("openDrawerBtn").addEventListener("click", () => setDrawerOpen(true));
-      document.getElementById("closeDrawerBtn").addEventListener("click", () => setDrawerOpen(false));
-      document.getElementById("drawerBackdrop").addEventListener("click", () => setDrawerOpen(false));
-      document.getElementById("drawerDoneBtn").addEventListener("click", () => setDrawerOpen(false));
-      document.getElementById("drawerClearBtn").addEventListener("click", clearAllFilters);
-      document.getElementById("emptyResetBtn").addEventListener("click", clearAllFilters);
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          setDrawerOpen(false);
-        }
-      });
-
-      renderAll();
-    }
-
-    init();
-  </script>
-</body>
-</html>
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
