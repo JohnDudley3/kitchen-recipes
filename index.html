@@ -408,13 +408,20 @@
 
     .filter-select {
       width: 100%;
-      padding: 0.6rem 0.75rem;
+      padding: 0.62rem 2.35rem 0.62rem 0.85rem;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       font-size: 0.86rem;
       cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+                        linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
     }
 
     .filter-select:focus {
@@ -1003,6 +1010,7 @@
         'https://docs.google.com/spreadsheets/d/e/2PACX-1vQLqtXf-5FzHuM5ztc4HKpRkJxQC_CNv0dO4VrhOZBVcpg7ZBpyLyuK-VyhECMO5ewQLI294CStTu0s/pub?gid=1690244217&single=true&output=csv';
 
       const PAGE_SIZE = 48;
+      const THEME_STORAGE_KEY = 'wttk_theme_v2';
 
       /* =========================================================
          CHEF DIRECTORY, BIOS & ASSET MAPPING
@@ -1040,7 +1048,6 @@
           fallbacks: ['assets/chefs/Kitchen.png'],
           bio: 'Cookbook author and West Virginia native specializing in approachable weeknight dinners, bright coastal flavors, and crowd-pleasing party fare.'
         },
-        KLB: null, // alias set below
         MV: {
           code: 'MV',
           name: 'Marcela Valladolid',
@@ -1082,6 +1089,11 @@
         const cleaned = (raw || '').trim();
         if (!cleaned) return CHEF_MAP.KITCHEN;
 
+        // Multi-chef collaborations (e.g. "JM | GZ", "AG / KL", "JM & SA") -> The Kitchen
+        if (/[|/&,]|\band\b/i.test(cleaned)) {
+          return CHEF_MAP.KITCHEN;
+        }
+
         const upper = cleaned.toUpperCase();
         if (CHEF_MAP[upper]) return CHEF_MAP[upper];
 
@@ -1106,33 +1118,33 @@
       }
 
       /* =========================================================
-         FILTER SCHEMAS
+         FILTER SCHEMAS (EXPLICIT PLURALS)
          ========================================================= */
       const FILTER_SCHEMAS = {
         recipes: [
-          { key: 'chef', label: 'Chef / Talent' },
-          { key: 'menuCat', label: 'Menu Category' },
-          { key: 'subcategory', label: 'Subcategory' },
-          { key: 'subtype', label: 'Subtype' },
-          { key: 'meal', label: 'Meal' },
-          { key: 'proCat', label: 'Protein Category' },
-          { key: 'proSubcat', label: 'Protein / Subcategory', dependsOn: 'proCat' },
-          { key: 'gRegion', label: 'Culinary Region' },
-          { key: 'geo', label: 'Cuisine / Culture', dependsOn: 'gRegion' },
-          { key: 'seasonTag', label: 'Time of Year' },
-          { key: 'occasion', label: 'Occasion' },
-          { key: 'seasonNum', label: 'Show Season', isNumericDesc: true }
+          { key: 'chef', label: 'Chef / Talent', allLabel: 'All Chefs' },
+          { key: 'menuCat', label: 'Menu Category', allLabel: 'All Menu Categories' },
+          { key: 'subcategory', label: 'Subcategory', allLabel: 'All Subcategories' },
+          { key: 'subtype', label: 'Subtype', allLabel: 'All Subtypes' },
+          { key: 'meal', label: 'Meal', allLabel: 'All Meals' },
+          { key: 'proCat', label: 'Protein Category', allLabel: 'All Protein Categories' },
+          { key: 'proSubcat', label: 'Protein / Subcategory', allLabel: 'All Proteins', dependsOn: 'proCat' },
+          { key: 'gRegion', label: 'Culinary Region', allLabel: 'All Culinary Regions' },
+          { key: 'geo', label: 'Cuisine / Culture', allLabel: 'All Cuisines', dependsOn: 'gRegion' },
+          { key: 'seasonTag', label: 'Time of Year', allLabel: 'All Times of Year' },
+          { key: 'occasion', label: 'Occasion', allLabel: 'All Occasions' },
+          { key: 'seasonNum', label: 'Show Season', allLabel: 'All Show Seasons', isNumericDesc: true }
         ],
         drinks: [
-          { key: 'chef', label: 'Chef / Host' },
-          { key: 'baseSpirit', label: 'Base Spirit' },
-          { key: 'modifier', label: 'Modifier' },
-          { key: 'type', label: 'Drink Type' },
-          { key: 'format', label: 'Format' },
-          { key: 'flavorProfile', label: 'Flavor Profile' },
-          { key: 'occasion', label: 'Occasion' },
-          { key: 'timeOfYear', label: 'Time of Year' },
-          { key: 'seasonNum', label: 'Show Season', isNumericDesc: true }
+          { key: 'chef', label: 'Chef / Host', allLabel: 'All Chefs' },
+          { key: 'baseSpirit', label: 'Base Spirit', allLabel: 'All Base Spirits' },
+          { key: 'modifier', label: 'Modifier', allLabel: 'All Modifiers' },
+          { key: 'type', label: 'Drink Type', allLabel: 'All Drink Types' },
+          { key: 'format', label: 'Format', allLabel: 'All Formats' },
+          { key: 'flavorProfile', label: 'Flavor Profile', allLabel: 'All Flavor Profiles' },
+          { key: 'occasion', label: 'Occasion', allLabel: 'All Occasions' },
+          { key: 'timeOfYear', label: 'Time of Year', allLabel: 'All Times of Year' },
+          { key: 'seasonNum', label: 'Show Season', allLabel: 'All Show Seasons', isNumericDesc: true }
         ]
       };
 
@@ -1196,12 +1208,13 @@
       };
 
       /* =========================================================
-         THEME MANAGEMENT
+         THEME MANAGEMENT (DEFAULT: LIGHT)
          ========================================================= */
       function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('wttk_theme', theme);
-        if (theme === 'dark') {
+        const resolved = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', resolved);
+        localStorage.setItem(THEME_STORAGE_KEY, resolved);
+        if (resolved === 'dark') {
           els.themeIcon.textContent = '☀️';
           els.themeLabel.textContent = 'Light';
         } else {
@@ -1211,7 +1224,7 @@
       }
 
       function initTheme() {
-        const saved = localStorage.getItem('wttk_theme');
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
         applyTheme(saved === 'dark' ? 'dark' : 'light');
       }
 
@@ -1295,23 +1308,44 @@
         return '';
       }
 
-      function findTitleFallback(row) {
-        const keys = Object.keys(row);
-        const byName = keys.find((k) => {
-          const lk = k.toLowerCase();
-          return (
-            (lk.includes('title') || lk.includes('recipe') || lk.includes('dish') || lk.includes('name')) &&
-            !lk.includes('link') &&
-            !lk.includes('url') &&
-            row[k]
-          );
-        });
-        if (byName) return row[byName];
+      function isIdHeader(header) {
+        const lk = header.toLowerCase().trim();
+        return (
+          lk === 'id' ||
+          lk.endsWith('_id') ||
+          lk.endsWith(' id') ||
+          lk.startsWith('id_') ||
+          lk.includes('recipe_id') ||
+          lk.includes('recipe id')
+        );
+      }
 
-        // Last resort: first non-empty text value that isn't a bare URL or short code
+      function looksLikeIdValue(val) {
+        const v = String(val || '').trim();
+        return /^\d+$/.test(v) || /^[A-Z]{1,4}[-_]?\d{1,6}$/i.test(v);
+      }
+
+      function findTitleFallback(row) {
+        const keys = Object.keys(row).filter((k) => {
+          const lk = k.toLowerCase();
+          return !isIdHeader(k) && !lk.includes('link') && !lk.includes('url');
+        });
+
+        const priorityMatchers = [
+          (lk) => lk.includes('title'),
+          (lk) => lk.includes('dish'),
+          (lk) => lk.includes('name'),
+          (lk) => lk.includes('recipe')
+        ];
+
+        for (const match of priorityMatchers) {
+          const found = keys.find((k) => match(k.toLowerCase()) && row[k] && !looksLikeIdValue(row[k]));
+          if (found) return row[found];
+        }
+
         const anyText = keys.find((k) => {
           const v = String(row[k] || '').trim();
-          return v.length > 3 && !/^https?:\/\//i.test(v) && !/^S?\d+[-/.E\s]+E?\d+$/i.test(v);
+          return v.length > 3 && !/^https?:\/\//i.test(v) && !looksLikeIdValue(v);
         });
         return anyText ? row[anyText] : '';
       }
@@ -1391,7 +1425,7 @@
 
       function normalizeRecipeRow(row, idx) {
         const rawTitle =
-          getField(row, ['Recipe Title', 'Recipe Name', 'Recipe_Name', 'Recipe', 'Title', 'Name', 'Dish']) ||
+          getField(row, ['Recipe Title', 'Recipe_Title', 'Recipe Name', 'Recipe_Name', 'Title', 'Dish', 'Dish Name', 'Recipe', 'Name']) ||
           findTitleFallback(row);
         const rawUrl = getField(row, ['Recipe Link', 'Recipe_Link', 'Link', 'URL', 'Url', 'Web Link']);
         const { title, url } = extractTitleAndUrl(rawTitle, rawUrl);
@@ -1546,20 +1580,12 @@
 
           if (mainResult.status === 'fulfilled' && mainResult.value.ok) {
             const mainText = await mainResult.value.text();
-            const parsedMain = parseCSV(mainText);
-            if (parsedMain.length > 0) {
-              console.log('Main Recipes CSV headers:', Object.keys(parsedMain[0]));
-            }
-            state.recipes = parsedMain.map(normalizeRecipeRow).filter(Boolean);
-          } else {
-            console.error('Main Recipes CSV fetch failed:', mainResult);
+            state.recipes = parseCSV(mainText).map(normalizeRecipeRow).filter(Boolean);
           }
 
           if (drinksResult.status === 'fulfilled' && drinksResult.value.ok) {
             const drinksText = await drinksResult.value.text();
             state.drinks = parseCSV(drinksText).map(normalizeDrinkRow).filter(Boolean);
-          } else {
-            console.error('Drinks CSV fetch failed:', drinksResult);
           }
 
           state.loaded = true;
@@ -1642,7 +1668,7 @@
 
           const defaultOpt = document.createElement('option');
           defaultOpt.value = '';
-          defaultOpt.textContent = `All ${field.label}s`;
+          defaultOpt.textContent = field.allLabel || `All ${field.label}`;
           select.appendChild(defaultOpt);
 
           options.forEach((optVal) => {
@@ -1698,7 +1724,6 @@
           return true;
         });
 
-        // Default sort: newest episodes first, then alphabetical
         results.sort((a, b) => (b.epSortKey - a.epSortKey) || a.title.localeCompare(b.title));
 
         state.filtered = results;
