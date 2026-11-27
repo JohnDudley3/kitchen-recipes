@@ -206,7 +206,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.48rem 0.9rem;
+      padding: 0.48rem 0.95rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -343,28 +343,6 @@
 
     .filter-count-badge.visible {
       display: inline-block;
-    }
-
-    .sort-select {
-      padding: 0.72rem 2.1rem 0.72rem 0.9rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      appearance: none;
-      background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
-                        linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
-      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
-      background-size: 5px 5px, 5px 5px;
-      background-repeat: no-repeat;
-    }
-
-    .sort-select:focus {
-      outline: none;
-      border-color: var(--primary);
     }
 
     /* =========================================================
@@ -624,7 +602,7 @@
        ========================================================= */
     .chefs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 1.25rem;
     }
 
@@ -632,12 +610,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 1.5rem 1.25rem;
+      padding: 1.5rem 1.35rem;
       text-align: center;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: space-between;
       gap: 0.75rem;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
@@ -647,9 +626,16 @@
       border-color: var(--primary);
     }
 
+    .chef-card-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
     .chef-card-avatar {
-      width: 88px;
-      height: 88px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--primary);
@@ -657,8 +643,34 @@
     }
 
     .chef-card-name {
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 700;
+    }
+
+    .chef-card-role {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .chef-card-bio {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .chef-card-bottom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
     }
 
     .chef-card-stats {
@@ -673,7 +685,6 @@
       display: flex;
       gap: 0.5rem;
       width: 100%;
-      margin-top: 0.4rem;
     }
 
     .chef-card-actions .btn {
@@ -865,7 +876,7 @@
           src="assets/chefs/Kitchen.png"
           alt="The Kitchen"
           class="brand-avatar"
-          data-fallback="assets/chefs/Kitchen.png"
+          data-fallbacks="assets/chefs/Kitchen.png"
         />
         <div>
           <div class="brand-title">Welcome to the Kitchen</div>
@@ -888,7 +899,7 @@
       <div class="header-actions">
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
           <span id="themeIcon">🌙</span>
-          <span id="themeLabel">Supper Club</span>
+          <span id="themeLabel">Dark</span>
         </button>
       </div>
     </div>
@@ -908,7 +919,7 @@
             type="search"
             id="searchInput"
             class="search-input"
-            placeholder="Search recipes, chefs, ingredients, occasions..."
+            placeholder="Search recipes, chefs, proteins, cuisines, occasions..."
             autocomplete="off"
           />
           <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
@@ -921,13 +932,6 @@
           Intelligent Filtering
           <span class="filter-count-badge" id="filterCountBadge">0</span>
         </button>
-
-        <select id="sortSelect" class="sort-select" aria-label="Sort items">
-          <option value="ep-desc">Newest Episodes</option>
-          <option value="ep-asc">Oldest Episodes</option>
-          <option value="title-asc">Title (A–Z)</option>
-          <option value="title-desc">Title (Z–A)</option>
-        </select>
 
         <button type="button" class="btn btn-ghost hidden" id="clearAllBtn">Clear All Filters</button>
       </div>
@@ -1001,21 +1005,78 @@
       const PAGE_SIZE = 48;
 
       /* =========================================================
-         CHEF DIRECTORY & ASSET MAPPING
+         CHEF DIRECTORY, BIOS & ASSET MAPPING
          ========================================================= */
       const CHEF_MAP = {
-        AG: { code: 'AG', name: 'Alex Guarnaschelli', img: 'assets/chefs/AG.png' },
-        GZ: { code: 'GZ', name: 'Geoffrey Zakarian', img: 'assets/chefs/GZ.png' },
-        JM: { code: 'JM', name: 'Jeff Mauro', img: 'assets/chefs/JM.png' },
-        KL: { code: 'KL', name: 'Katie Lee Biegel', img: 'assets/chefs/KL.png' },
-        KLB: { code: 'KL', name: 'Katie Lee Biegel', img: 'assets/chefs/KL.png' },
-        MV: { code: 'MV', name: 'Marcela Valladolid', img: 'assets/chefs/MV.png' },
-        SA: { code: 'SA', name: 'Sunny Anderson', img: 'assets/chefs/SA.png' },
-        KITCHEN: { code: 'KITCHEN', name: 'The Kitchen', img: 'assets/chefs/Kitchen.png' },
-        'THE KITCHEN': { code: 'KITCHEN', name: 'The Kitchen', img: 'assets/chefs/Kitchen.png' },
-        TEAM: { code: 'KITCHEN', name: 'The Kitchen', img: 'assets/chefs/Kitchen.png' },
-        GUEST: { code: 'GUEST', name: 'Guest Chef', img: 'assets/chefs/Kitchen.png' }
+        AG: {
+          code: 'AG',
+          name: 'Alex Guarnaschelli',
+          role: 'Iron Chef & Co-Host',
+          img: 'assets/chefs/AG.png',
+          fallbacks: ['assets/chefs/Kitchen.png'],
+          bio: 'Executive chef of Butter in NYC, Iron Chef, and Chopped judge known for bold French-American technique, sharp culinary instincts, and elevated comfort food.'
+        },
+        GZ: {
+          code: 'GZ',
+          name: 'Geoffrey Zakarian',
+          role: 'Iron Chef & Co-Host',
+          img: 'assets/chefs/GZ.png',
+          fallbacks: ['assets/chefs/Kitchen.png'],
+          bio: 'Restaurateur, Iron Chef, and hospitality veteran bringing refined classics, polished entertaining tips, and craft cocktail mastery to the counter.'
+        },
+        JM: {
+          code: 'JM',
+          name: 'Jeff Mauro',
+          role: 'The Sandwich King & Co-Host',
+          img: 'assets/chefs/JM.png',
+          fallbacks: ['assets/chefs/jm.png', 'assets/chefs/Mauro.png', 'assets/chefs/Jeff.png', 'assets/chefs/Kitchen.png'],
+          bio: 'Food Network Star winner and Chicago native celebrated for over-the-top sandwiches, Midwest comfort classics, and high-energy humor.'
+        },
+        KL: {
+          code: 'KL',
+          name: 'Katie Lee Biegel',
+          role: 'Cookbook Author & Co-Host',
+          img: 'assets/chefs/KL.png',
+          fallbacks: ['assets/chefs/Kitchen.png'],
+          bio: 'Cookbook author and West Virginia native specializing in approachable weeknight dinners, bright coastal flavors, and crowd-pleasing party fare.'
+        },
+        KLB: null, // alias set below
+        MV: {
+          code: 'MV',
+          name: 'Marcela Valladolid',
+          role: 'Chef & Former Co-Host',
+          img: 'assets/chefs/MV.png',
+          fallbacks: ['assets/chefs/Kitchen.png'],
+          bio: 'Baja-born chef and cookbook author known for vibrant, modern Mexican cooking, fresh salsas, and family-style entertaining.'
+        },
+        SA: {
+          code: 'SA',
+          name: 'Sunny Anderson',
+          role: 'Chef & Co-Host',
+          img: 'assets/chefs/SA.png',
+          fallbacks: ['assets/chefs/Kitchen.png'],
+          bio: 'Air Force veteran, cookbook author, and BBQ enthusiast known for big-flavor comfort food, smart kitchen shortcuts, and infectious warmth.'
+        },
+        KITCHEN: {
+          code: 'KITCHEN',
+          name: 'The Kitchen',
+          role: 'Collaborative Show Recipes',
+          img: 'assets/chefs/Kitchen.png',
+          fallbacks: ['assets/chefs/Kitchen.png'],
+          bio: 'Group segments, test-kitchen originals, and collaborative dishes created together by the full cast of Food Network’s The Kitchen.'
+        },
+        GUEST: {
+          code: 'GUEST',
+          name: 'Guest Chef',
+          role: 'Special Guest Appearance',
+          img: 'assets/chefs/Kitchen.png',
+          fallbacks: ['assets/chefs/Kitchen.png'],
+          bio: 'Visiting chefs, cookbook authors, bartenders, and Food Network favorites dropping by The Kitchen counter to share signature recipes.'
+        }
       };
+      CHEF_MAP.KLB = CHEF_MAP.KL;
+      CHEF_MAP['THE KITCHEN'] = CHEF_MAP.KITCHEN;
+      CHEF_MAP.TEAM = CHEF_MAP.KITCHEN;
 
       function resolveChef(raw) {
         const cleaned = (raw || '').trim();
@@ -1037,7 +1098,10 @@
         return {
           code: upper,
           name: cleaned,
-          img: 'assets/chefs/Kitchen.png'
+          role: 'Featured Chef',
+          img: 'assets/chefs/Kitchen.png',
+          fallbacks: ['assets/chefs/Kitchen.png'],
+          bio: 'Featured guest chef and culinary contributor on The Kitchen.'
         };
       }
 
@@ -1076,13 +1140,12 @@
          STATE
          ========================================================= */
       const state = {
-        mode: 'recipes', // 'recipes' | 'drinks' | 'chefs'
+        mode: 'recipes',
         recipes: [],
         drinks: [],
         filtered: [],
         visibleCount: PAGE_SIZE,
         search: '',
-        sort: 'ep-desc',
         filters: {
           recipes: {},
           drinks: {}
@@ -1107,7 +1170,6 @@
         searchClear: document.getElementById('searchClear'),
         toggleDrawerBtn: document.getElementById('toggleDrawerBtn'),
         filterCountBadge: document.getElementById('filterCountBadge'),
-        sortSelect: document.getElementById('sortSelect'),
         clearAllBtn: document.getElementById('clearAllBtn'),
         megaDrawer: document.getElementById('megaDrawer'),
         drawerTitle: document.getElementById('drawerTitle'),
@@ -1141,10 +1203,10 @@
         localStorage.setItem('wttk_theme', theme);
         if (theme === 'dark') {
           els.themeIcon.textContent = '☀️';
-          els.themeLabel.textContent = 'Aperitivo Light';
+          els.themeLabel.textContent = 'Light';
         } else {
           els.themeIcon.textContent = '🌙';
-          els.themeLabel.textContent = 'Supper Club';
+          els.themeLabel.textContent = 'Dark';
         }
       }
 
@@ -1154,7 +1216,7 @@
       }
 
       /* =========================================================
-         RFC-4180 CSV PARSER (ZERO DEPENDENCIES)
+         RFC-4180 CSV PARSER
          ========================================================= */
       function parseCSV(text) {
         const rows = [];
@@ -1233,6 +1295,27 @@
         return '';
       }
 
+      function findTitleFallback(row) {
+        const keys = Object.keys(row);
+        const byName = keys.find((k) => {
+          const lk = k.toLowerCase();
+          return (
+            (lk.includes('title') || lk.includes('recipe') || lk.includes('dish') || lk.includes('name')) &&
+            !lk.includes('link') &&
+            !lk.includes('url') &&
+            row[k]
+          );
+        });
+        if (byName) return row[byName];
+
+        // Last resort: first non-empty text value that isn't a bare URL or short code
+        const anyText = keys.find((k) => {
+          const v = String(row[k] || '').trim();
+          return v.length > 3 && !/^https?:\/\//i.test(v) && !/^S?\d+[-/.E\s]+E?\d+$/i.test(v);
+        });
+        return anyText ? row[anyText] : '';
+      }
+
       function splitTags(...values) {
         const set = new Set();
         values.forEach((val) => {
@@ -1286,7 +1369,6 @@
         let title = (rawTitle || '').trim();
         let url = (rawUrl || '').trim();
 
-        // Handle combined "Title | https://..." or "Title (https://...)" if present
         if (!url && title) {
           const urlMatch = title.match(/(https?:\/\/[^\s)]+)/i);
           if (urlMatch) {
@@ -1298,7 +1380,6 @@
           }
         }
 
-        // Handle Google Sheets =HYPERLINK("url","title") if exported raw
         const hypMatch = title.match(/^=HYPERLINK\("([^"]+)","([^"]+)"\)$/i);
         if (hypMatch) {
           url = url || hypMatch[1];
@@ -1309,8 +1390,10 @@
       }
 
       function normalizeRecipeRow(row, idx) {
-        const rawTitle = getField(row, ['Recipe Title', 'Recipe', 'Title', 'Name', 'Dish']);
-        const rawUrl = getField(row, ['Recipe Link', 'Link', 'URL', 'Url', 'Web Link']);
+        const rawTitle =
+          getField(row, ['Recipe Title', 'Recipe Name', 'Recipe_Name', 'Recipe', 'Title', 'Name', 'Dish']) ||
+          findTitleFallback(row);
+        const rawUrl = getField(row, ['Recipe Link', 'Recipe_Link', 'Link', 'URL', 'Url', 'Web Link']);
         const { title, url } = extractTitleAndUrl(rawTitle, rawUrl);
         if (!title) return null;
 
@@ -1359,6 +1442,9 @@
           chef: chefInfo.name,
           chefCode: chefInfo.code,
           chefImg: chefInfo.img,
+          chefFallbacks: chefInfo.fallbacks,
+          chefRole: chefInfo.role,
+          chefBio: chefInfo.bio,
           season: se.season,
           episode: se.episode,
           seasonNum: se.season ? [`Season ${se.season}`] : [],
@@ -1381,7 +1467,9 @@
       }
 
       function normalizeDrinkRow(row, idx) {
-        const rawTitle = getField(row, ['Recipe Title', 'Drink Title', 'Title', 'Recipe', 'Name']);
+        const rawTitle =
+          getField(row, ['Recipe Title', 'Drink Title', 'Title', 'Recipe', 'Name']) ||
+          findTitleFallback(row);
         const rawUrl = getField(row, ['Recipe Link', 'Link', 'URL', 'Url']);
         const { title, url } = extractTitleAndUrl(rawTitle, rawUrl);
         if (!title) return null;
@@ -1425,6 +1513,9 @@
           chef: chefInfo.name,
           chefCode: chefInfo.code,
           chefImg: chefInfo.img,
+          chefFallbacks: chefInfo.fallbacks,
+          chefRole: chefInfo.role,
+          chefBio: chefInfo.bio,
           season: se.season,
           episode: se.episode,
           seasonNum: se.season ? [`Season ${se.season}`] : [],
@@ -1448,23 +1539,27 @@
          ========================================================= */
       async function loadAllData() {
         try {
-          const [mainRes, drinksRes] = await Promise.all([
+          const [mainResult, drinksResult] = await Promise.allSettled([
             fetch(MAIN_CSV_URL),
             fetch(DRINKS_CSV_URL)
           ]);
 
-          if (mainRes.ok) {
-            const mainText = await mainRes.text();
-            state.recipes = parseCSV(mainText)
-              .map(normalizeRecipeRow)
-              .filter(Boolean);
+          if (mainResult.status === 'fulfilled' && mainResult.value.ok) {
+            const mainText = await mainResult.value.text();
+            const parsedMain = parseCSV(mainText);
+            if (parsedMain.length > 0) {
+              console.log('Main Recipes CSV headers:', Object.keys(parsedMain[0]));
+            }
+            state.recipes = parsedMain.map(normalizeRecipeRow).filter(Boolean);
+          } else {
+            console.error('Main Recipes CSV fetch failed:', mainResult);
           }
 
-          if (drinksRes.ok) {
-            const drinksText = await drinksRes.text();
-            state.drinks = parseCSV(drinksText)
-              .map(normalizeDrinkRow)
-              .filter(Boolean);
+          if (drinksResult.status === 'fulfilled' && drinksResult.value.ok) {
+            const drinksText = await drinksResult.value.text();
+            state.drinks = parseCSV(drinksText).map(normalizeDrinkRow).filter(Boolean);
+          } else {
+            console.error('Drinks CSV fetch failed:', drinksResult);
           }
 
           state.loaded = true;
@@ -1508,7 +1603,6 @@
         els.drawerGrid.innerHTML = '';
 
         schema.forEach((field) => {
-          // If this filter depends on a parent filter, narrow options using matching parent rows
           let sourceRows = dataset;
           if (field.dependsOn && activeFilters[field.dependsOn]) {
             const parentVal = activeFilters[field.dependsOn];
@@ -1567,7 +1661,6 @@
               delete activeFilters[field.key];
             }
 
-            // Clear dependent child filters if parent changed
             schema.forEach((child) => {
               if (child.dependsOn === field.key) {
                 delete activeFilters[child.key];
@@ -1605,20 +1698,8 @@
           return true;
         });
 
-        // Sort
-        results.sort((a, b) => {
-          switch (state.sort) {
-            case 'ep-asc':
-              return (a.epSortKey - b.epSortKey) || a.title.localeCompare(b.title);
-            case 'title-asc':
-              return a.title.localeCompare(b.title);
-            case 'title-desc':
-              return b.title.localeCompare(a.title);
-            case 'ep-desc':
-            default:
-              return (b.epSortKey - a.epSortKey) || a.title.localeCompare(b.title);
-          }
-        });
+        // Default sort: newest episodes first, then alphabetical
+        results.sort((a, b) => (b.epSortKey - a.epSortKey) || a.title.localeCompare(b.title));
 
         state.filtered = results;
         renderFilterSummary();
@@ -1686,6 +1767,8 @@
             ...item.accentTags.map((t) => `<span class="tag tag-accent">${escapeHtml(t)}</span>`)
           ].join('');
 
+          const fallbacksAttr = (item.chefFallbacks || ['assets/chefs/Kitchen.png']).join('|');
+
           card.innerHTML = `
             <div>
               <div class="card-top">
@@ -1695,7 +1778,7 @@
                     alt="${escapeAttr(item.chef)}"
                     class="chef-avatar"
                     loading="lazy"
-                    data-fallback="assets/chefs/Kitchen.png"
+                    data-fallbacks="${escapeAttr(fallbacksAttr)}"
                   />
                   <span class="chef-name">${escapeHtml(item.chef)}</span>
                 </div>
@@ -1737,7 +1820,10 @@
           if (!map.has(key)) {
             map.set(key, {
               name: item.chef,
+              role: item.chefRole || 'Featured Chef',
+              bio: item.chefBio || '',
               img: item.chefImg,
+              fallbacks: item.chefFallbacks || ['assets/chefs/Kitchen.png'],
               recipes: 0,
               drinks: 0
             });
@@ -1767,23 +1853,33 @@
         chefs.forEach((chef) => {
           const card = document.createElement('div');
           card.className = 'chef-card';
+          const fallbacksAttr = (chef.fallbacks || ['assets/chefs/Kitchen.png']).join('|');
+
           card.innerHTML = `
-            <img
-              src="${escapeAttr(chef.img)}"
-              alt="${escapeAttr(chef.name)}"
-              class="chef-card-avatar"
-              loading="lazy"
-              data-fallback="assets/chefs/Kitchen.png"
-            />
-            <h3 class="chef-card-name">${escapeHtml(chef.name)}</h3>
-            <div class="chef-card-stats">
-              <span>${chef.recipes.toLocaleString()} Recipes</span>
-              <span>•</span>
-              <span>${chef.drinks.toLocaleString()} Drinks</span>
+            <div class="chef-card-top">
+              <img
+                src="${escapeAttr(chef.img)}"
+                alt="${escapeAttr(chef.name)}"
+                class="chef-card-avatar"
+                loading="lazy"
+                data-fallbacks="${escapeAttr(fallbacksAttr)}"
+              />
+              <div>
+                <h3 class="chef-card-name">${escapeHtml(chef.name)}</h3>
+                <div class="chef-card-role">${escapeHtml(chef.role)}</div>
+              </div>
+              ${chef.bio ? `<p class="chef-card-bio">${escapeHtml(chef.bio)}</p>` : ''}
             </div>
-            <div class="chef-card-actions">
-              <button type="button" class="btn btn-primary" data-action="recipes" ${chef.recipes === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Recipes</button>
-              <button type="button" class="btn" data-action="drinks" ${chef.drinks === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Drinks</button>
+            <div class="chef-card-bottom">
+              <div class="chef-card-stats">
+                <span>${chef.recipes.toLocaleString()} Recipes</span>
+                <span>•</span>
+                <span>${chef.drinks.toLocaleString()} Drinks</span>
+              </div>
+              <div class="chef-card-actions">
+                <button type="button" class="btn btn-primary" data-action="recipes" ${chef.recipes === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Recipes</button>
+                <button type="button" class="btn" data-action="drinks" ${chef.drinks === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Drinks</button>
+              </div>
             </div>
           `;
 
@@ -1811,8 +1907,9 @@
          DETAIL MODAL
          ========================================================= */
       function openDetailModal(item) {
+        const fallbacksAttr = (item.chefFallbacks || ['assets/chefs/Kitchen.png']).join('|');
         els.modalChef.innerHTML = `
-          <img src="${escapeAttr(item.chefImg)}" alt="${escapeAttr(item.chef)}" data-fallback="assets/chefs/Kitchen.png" />
+          <img src="${escapeAttr(item.chefImg)}" alt="${escapeAttr(item.chef)}" data-fallbacks="${escapeAttr(fallbacksAttr)}" />
           <div>
             <div style="font-weight:700;font-size:0.95rem;">${escapeHtml(item.chef)}</div>
             <div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(item.epLabel || 'The Kitchen')}</div>
@@ -1917,13 +2014,18 @@
       }
 
       function attachImageFallbacks(root) {
-        root.querySelectorAll('img[data-fallback]').forEach((img) => {
+        root.querySelectorAll('img[data-fallbacks]').forEach((img) => {
           if (img.dataset.fallbackBound) return;
           img.dataset.fallbackBound = '1';
+          const list = (img.dataset.fallbacks || '').split('|').filter(Boolean);
+          let idx = 0;
           img.addEventListener('error', () => {
-            const fallback = img.dataset.fallback;
-            if (img.getAttribute('src') !== fallback) {
-              img.setAttribute('src', fallback);
+            while (idx < list.length) {
+              const nextSrc = list[idx++];
+              if (img.getAttribute('src') !== nextSrc) {
+                img.setAttribute('src', nextSrc);
+                return;
+              }
             }
           });
         });
@@ -1975,12 +2077,6 @@
         state.visibleCount = PAGE_SIZE;
         applyFiltersAndRender();
         els.searchInput.focus();
-      });
-
-      els.sortSelect.addEventListener('change', (e) => {
-        state.sort = e.target.value;
-        state.visibleCount = PAGE_SIZE;
-        applyFiltersAndRender();
       });
 
       els.toggleDrawerBtn.addEventListener('click', () => {
