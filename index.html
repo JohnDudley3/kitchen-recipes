@@ -211,3 +211,1815 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    /* =========================================================
+       MAIN CONTAINER & CONTROLS BAR
+       ========================================================= */
+    .main-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.72rem 2.4rem 0.72rem 2.6rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-subtle);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-subtle);
+      cursor: pointer;
+      padding: 0.25rem;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.1rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--primary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--primary-soft);
+    }
+
+    .filter-count-badge {
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.1rem 0.48rem;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .filter-count-badge.visible {
+      display: inline-block;
+    }
+
+    .sort-select {
+      padding: 0.72rem 2.1rem 0.72rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+                        linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* =========================================================
+       INTELLIGENT FILTERING MEGA-DRAWER
+       ========================================================= */
+    .mega-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+      display: none;
+    }
+
+    .mega-drawer.open {
+      display: block;
+      animation: drawerSlide 0.2s ease-out;
+    }
+
+    @keyframes drawerSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .drawer-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1rem;
+      padding: 1.25rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .filter-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .filter-select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .drawer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* =========================================================
+       ACTIVE FILTER CHIPS & SUMMARY BAR
+       ========================================================= */
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      min-height: 28px;
+    }
+
+    .results-count {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .results-count strong {
+      color: var(--text);
+    }
+
+    .active-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .chip button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1;
+      padding: 0;
+    }
+
+    /* =========================================================
+       CARDS GRID
+       ========================================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .chef-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .chef-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-alt);
+      flex-shrink: 0;
+    }
+
+    .chef-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ep-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.24rem 0.58rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.14rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 7px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .tag-accent {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* =========================================================
+       CHEFS DIRECTORY
+       ========================================================= */
+    .chefs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .chef-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .chef-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .chef-card-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .chef-card-name {
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .chef-card-stats {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .chef-card-actions {
+      display: flex;
+      gap: 0.5rem;
+      width: 100%;
+      margin-top: 0.4rem;
+    }
+
+    .chef-card-actions .btn {
+      flex: 1;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    /* =========================================================
+       LOAD MORE & EMPTY / LOADING STATES
+       ========================================================= */
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .state-box {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 18px;
+      color: var(--text-muted);
+    }
+
+    .state-box h3 {
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      font-size: 1.25rem;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       DETAIL MODAL
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--overlay);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .modal-chef {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .modal-chef img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+    }
+
+    .modal-title {
+      font-size: 1.55rem;
+      line-height: 1.25;
+      margin-bottom: 1.1rem;
+      padding-right: 1.8rem;
+    }
+
+    .modal-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .modal-meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 0.8rem;
+    }
+
+    .modal-meta-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-subtle);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .modal-meta-value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        padding: 0.75rem 1rem;
+      }
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav-tab {
+        flex: 1;
+        justify-content: center;
+        padding: 0.45rem 0.5rem;
+        font-size: 0.82rem;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" title="Reset view">
+        <img
+          src="assets/chefs/Kitchen.png"
+          alt="The Kitchen"
+          class="brand-avatar"
+          data-fallback="assets/chefs/Kitchen.png"
+        />
+        <div>
+          <div class="brand-title">Welcome to the Kitchen</div>
+          <div class="brand-sub">Recipe &amp; Cocktail Archive</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary sections">
+        <button type="button" class="nav-tab active" data-mode="recipes">
+          Main Recipes <span class="nav-count" id="countRecipes"></span>
+        </button>
+        <button type="button" class="nav-tab" data-mode="drinks">
+          Drinks <span class="nav-count" id="countDrinks"></span>
+        </button>
+        <button type="button" class="nav-tab" data-mode="chefs">
+          Chefs <span class="nav-count" id="countChefs"></span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Supper Club</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-wrap">
+    <!-- CONTROLS (Shown on Recipes & Drinks) -->
+    <section id="controlsSection">
+      <div class="controls-bar">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search recipes, chefs, ingredients, occasions..."
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="toggleDrawerBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          Intelligent Filtering
+          <span class="filter-count-badge" id="filterCountBadge">0</span>
+        </button>
+
+        <select id="sortSelect" class="sort-select" aria-label="Sort items">
+          <option value="ep-desc">Newest Episodes</option>
+          <option value="ep-asc">Oldest Episodes</option>
+          <option value="title-asc">Title (A–Z)</option>
+          <option value="title-desc">Title (Z–A)</option>
+        </select>
+
+        <button type="button" class="btn btn-ghost hidden" id="clearAllBtn">Clear All Filters</button>
+      </div>
+
+      <!-- INTELLIGENT FILTERING MEGA-DRAWER -->
+      <div class="mega-drawer" id="megaDrawer">
+        <div class="drawer-header">
+          <div class="drawer-title" id="drawerTitle">Intelligent Filtering</div>
+          <button type="button" class="btn btn-ghost" id="closeDrawerBtn" style="padding: 0.35rem 0.65rem;">Close ✕</button>
+        </div>
+        <div class="drawer-grid" id="drawerGrid"></div>
+        <div class="drawer-footer">
+          <span class="results-count" id="drawerSummary"></span>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn" id="drawerResetBtn">Reset Filters</button>
+            <button type="button" class="btn btn-primary" id="drawerDoneBtn">Show Results</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS SUMMARY & ACTIVE CHIPS -->
+      <div class="results-meta">
+        <div class="results-count" id="resultsCount"></div>
+        <div class="active-chips" id="activeChips"></div>
+      </div>
+    </section>
+
+    <!-- CONTENT CONTAINER -->
+    <section id="contentArea">
+      <div class="state-box" id="loadingState">
+        <div class="spinner"></div>
+        <h3>Loading the Kitchen Archive...</h3>
+        <p>Fetching live recipes and cocktails from Google Sheets.</p>
+      </div>
+      <div class="cards-grid hidden" id="cardsGrid"></div>
+      <div class="chefs-grid hidden" id="chefsGrid"></div>
+      <div class="state-box hidden" id="emptyState">
+        <h3>No matching items found</h3>
+        <p>Try adjusting your search keywords or clearing a filter.</p>
+        <div style="margin-top: 1rem;">
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Clear All Filters</button>
+        </div>
+      </div>
+      <div class="load-more-wrap hidden" id="loadMoreWrap">
+        <button type="button" class="btn" id="loadMoreBtn">Load More</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close details">✕</button>
+      <div class="modal-chef" id="modalChef"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-meta-grid" id="modalMetaGrid"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      /* =========================================================
+         CONFIGURATION & LIVE CSV ENDPOINTS
+         ========================================================= */
+      const MAIN_CSV_URL =
+        'https://docs.google.com/spreadsheets/d/e/2PACX-1vSjolaocowJo9wgFCzAS1QT5iIReRCcVebnuF_AWHYPNUJMMG02wp26DoGCXlpDgmjmL-3lEsgilAVt/pub?output=csv';
+      const DRINKS_CSV_URL =
+        'https://docs.google.com/spreadsheets/d/e/2PACX-1vQLqtXf-5FzHuM5ztc4HKpRkJxQC_CNv0dO4VrhOZBVcpg7ZBpyLyuK-VyhECMO5ewQLI294CStTu0s/pub?gid=1690244217&single=true&output=csv';
+
+      const PAGE_SIZE = 48;
+
+      /* =========================================================
+         CHEF DIRECTORY & ASSET MAPPING
+         ========================================================= */
+      const CHEF_MAP = {
+        AG: { code: 'AG', name: 'Alex Guarnaschelli', img: 'assets/chefs/AG.png' },
+        GZ: { code: 'GZ', name: 'Geoffrey Zakarian', img: 'assets/chefs/GZ.png' },
+        JM: { code: 'JM', name: 'Jeff Mauro', img: 'assets/chefs/JM.png' },
+        KL: { code: 'KL', name: 'Katie Lee Biegel', img: 'assets/chefs/KL.png' },
+        KLB: { code: 'KL', name: 'Katie Lee Biegel', img: 'assets/chefs/KL.png' },
+        MV: { code: 'MV', name: 'Marcela Valladolid', img: 'assets/chefs/MV.png' },
+        SA: { code: 'SA', name: 'Sunny Anderson', img: 'assets/chefs/SA.png' },
+        KITCHEN: { code: 'KITCHEN', name: 'The Kitchen', img: 'assets/chefs/Kitchen.png' },
+        'THE KITCHEN': { code: 'KITCHEN', name: 'The Kitchen', img: 'assets/chefs/Kitchen.png' },
+        TEAM: { code: 'KITCHEN', name: 'The Kitchen', img: 'assets/chefs/Kitchen.png' },
+        GUEST: { code: 'GUEST', name: 'Guest Chef', img: 'assets/chefs/Kitchen.png' }
+      };
+
+      function resolveChef(raw) {
+        const cleaned = (raw || '').trim();
+        if (!cleaned) return CHEF_MAP.KITCHEN;
+
+        const upper = cleaned.toUpperCase();
+        if (CHEF_MAP[upper]) return CHEF_MAP[upper];
+
+        const lower = cleaned.toLowerCase();
+        if (lower.includes('alex') || lower.includes('guarnaschelli')) return CHEF_MAP.AG;
+        if (lower.includes('geoffrey') || lower.includes('zakarian')) return CHEF_MAP.GZ;
+        if (lower.includes('jeff') || lower.includes('mauro')) return CHEF_MAP.JM;
+        if (lower.includes('katie') || lower.includes('biegel')) return CHEF_MAP.KL;
+        if (lower.includes('marcela') || lower.includes('valladolid')) return CHEF_MAP.MV;
+        if (lower.includes('sunny') || lower.includes('anderson')) return CHEF_MAP.SA;
+        if (lower.includes('kitchen') || lower === 'team') return CHEF_MAP.KITCHEN;
+        if (lower === 'guest') return CHEF_MAP.GUEST;
+
+        return {
+          code: upper,
+          name: cleaned,
+          img: 'assets/chefs/Kitchen.png'
+        };
+      }
+
+      /* =========================================================
+         FILTER SCHEMAS
+         ========================================================= */
+      const FILTER_SCHEMAS = {
+        recipes: [
+          { key: 'chef', label: 'Chef / Talent' },
+          { key: 'menuCat', label: 'Menu Category' },
+          { key: 'subcategory', label: 'Subcategory' },
+          { key: 'subtype', label: 'Subtype' },
+          { key: 'meal', label: 'Meal' },
+          { key: 'proCat', label: 'Protein Category' },
+          { key: 'proSubcat', label: 'Protein / Subcategory', dependsOn: 'proCat' },
+          { key: 'gRegion', label: 'Culinary Region' },
+          { key: 'geo', label: 'Cuisine / Culture', dependsOn: 'gRegion' },
+          { key: 'seasonTag', label: 'Time of Year' },
+          { key: 'occasion', label: 'Occasion' },
+          { key: 'seasonNum', label: 'Show Season', isNumericDesc: true }
+        ],
+        drinks: [
+          { key: 'chef', label: 'Chef / Host' },
+          { key: 'baseSpirit', label: 'Base Spirit' },
+          { key: 'modifier', label: 'Modifier' },
+          { key: 'type', label: 'Drink Type' },
+          { key: 'format', label: 'Format' },
+          { key: 'flavorProfile', label: 'Flavor Profile' },
+          { key: 'occasion', label: 'Occasion' },
+          { key: 'timeOfYear', label: 'Time of Year' },
+          { key: 'seasonNum', label: 'Show Season', isNumericDesc: true }
+        ]
+      };
+
+      /* =========================================================
+         STATE
+         ========================================================= */
+      const state = {
+        mode: 'recipes', // 'recipes' | 'drinks' | 'chefs'
+        recipes: [],
+        drinks: [],
+        filtered: [],
+        visibleCount: PAGE_SIZE,
+        search: '',
+        sort: 'ep-desc',
+        filters: {
+          recipes: {},
+          drinks: {}
+        },
+        loaded: false
+      };
+
+      /* =========================================================
+         DOM REFERENCES
+         ========================================================= */
+      const els = {
+        brandHome: document.getElementById('brandHome'),
+        navTabs: document.querySelectorAll('.nav-tab'),
+        countRecipes: document.getElementById('countRecipes'),
+        countDrinks: document.getElementById('countDrinks'),
+        countChefs: document.getElementById('countChefs'),
+        themeToggle: document.getElementById('themeToggle'),
+        themeIcon: document.getElementById('themeIcon'),
+        themeLabel: document.getElementById('themeLabel'),
+        controlsSection: document.getElementById('controlsSection'),
+        searchInput: document.getElementById('searchInput'),
+        searchClear: document.getElementById('searchClear'),
+        toggleDrawerBtn: document.getElementById('toggleDrawerBtn'),
+        filterCountBadge: document.getElementById('filterCountBadge'),
+        sortSelect: document.getElementById('sortSelect'),
+        clearAllBtn: document.getElementById('clearAllBtn'),
+        megaDrawer: document.getElementById('megaDrawer'),
+        drawerTitle: document.getElementById('drawerTitle'),
+        drawerGrid: document.getElementById('drawerGrid'),
+        drawerSummary: document.getElementById('drawerSummary'),
+        closeDrawerBtn: document.getElementById('closeDrawerBtn'),
+        drawerResetBtn: document.getElementById('drawerResetBtn'),
+        drawerDoneBtn: document.getElementById('drawerDoneBtn'),
+        resultsCount: document.getElementById('resultsCount'),
+        activeChips: document.getElementById('activeChips'),
+        loadingState: document.getElementById('loadingState'),
+        cardsGrid: document.getElementById('cardsGrid'),
+        chefsGrid: document.getElementById('chefsGrid'),
+        emptyState: document.getElementById('emptyState'),
+        emptyResetBtn: document.getElementById('emptyResetBtn'),
+        loadMoreWrap: document.getElementById('loadMoreWrap'),
+        loadMoreBtn: document.getElementById('loadMoreBtn'),
+        detailModal: document.getElementById('detailModal'),
+        modalCloseBtn: document.getElementById('modalCloseBtn'),
+        modalChef: document.getElementById('modalChef'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalMetaGrid: document.getElementById('modalMetaGrid'),
+        modalActions: document.getElementById('modalActions')
+      };
+
+      /* =========================================================
+         THEME MANAGEMENT
+         ========================================================= */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('wttk_theme', theme);
+        if (theme === 'dark') {
+          els.themeIcon.textContent = '☀️';
+          els.themeLabel.textContent = 'Aperitivo Light';
+        } else {
+          els.themeIcon.textContent = '🌙';
+          els.themeLabel.textContent = 'Supper Club';
+        }
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem('wttk_theme');
+        applyTheme(saved === 'dark' ? 'dark' : 'light');
+      }
+
+      /* =========================================================
+         RFC-4180 CSV PARSER (ZERO DEPENDENCIES)
+         ========================================================= */
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(field.trim());
+              field = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(field.trim());
+              rows.push(row);
+              row = [];
+              field = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(field.trim());
+              rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+
+        if (field.length > 0 || row.length > 0) {
+          row.push(field.trim());
+          rows.push(row);
+        }
+
+        if (rows.length < 2) return [];
+        const headers = rows[0].map((h) => h.replace(/^\uFEFF/, '').trim());
+        const objects = [];
+
+        for (let r = 1; r < rows.length; r++) {
+          const values = rows[r];
+          if (!values || values.every((v) => !v)) continue;
+          const obj = {};
+          headers.forEach((h, idx) => {
+            if (h) obj[h] = values[idx] !== undefined ? values[idx] : '';
+          });
+          objects.push(obj);
+        }
+
+        return objects;
+      }
+
+      /* =========================================================
+         FIELD HELPERS & NORMALIZERS
+         ========================================================= */
+      function getField(row, candidates) {
+        const keys = Object.keys(row);
+        for (const cand of candidates) {
+          if (row[cand] !== undefined && row[cand] !== '') return row[cand];
+          const found = keys.find((k) => k.toLowerCase() === cand.toLowerCase());
+          if (found && row[found] !== '') return row[found];
+        }
+        return '';
+      }
+
+      function splitTags(...values) {
+        const set = new Set();
+        values.forEach((val) => {
+          if (!val) return;
+          String(val)
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .forEach((s) => set.add(s));
+        });
+        return Array.from(set);
+      }
+
+      function parseSeasonEpisode(seRaw, seasonRaw, episodeRaw) {
+        let season = parseInt(String(seasonRaw || '').replace(/\D/g, ''), 10) || 0;
+        let episode = parseInt(String(episodeRaw || '').replace(/\D/g, ''), 10) || 0;
+
+        if ((!season || !episode) && seRaw) {
+          const str = String(seRaw).trim();
+          const matchSE = str.match(/S?(\d+)\s*[-/.E\s]+E?(\d+)/i);
+          if (matchSE) {
+            season = season || parseInt(matchSE[1], 10) || 0;
+            episode = episode || parseInt(matchSE[2], 10) || 0;
+          } else {
+            const nums = str.match(/\d+/g);
+            if (nums && nums.length >= 2) {
+              season = season || parseInt(nums[0], 10) || 0;
+              episode = episode || parseInt(nums[1], 10) || 0;
+            } else if (nums && nums.length === 1) {
+              season = season || parseInt(nums[0], 10) || 0;
+            }
+          }
+        }
+
+        const label =
+          season && episode
+            ? `S${season} · E${episode}`
+            : season
+              ? `Season ${season}`
+              : seRaw || '';
+
+        return {
+          season,
+          episode,
+          sortKey: season * 1000 + episode,
+          label
+        };
+      }
+
+      function extractTitleAndUrl(rawTitle, rawUrl) {
+        let title = (rawTitle || '').trim();
+        let url = (rawUrl || '').trim();
+
+        // Handle combined "Title | https://..." or "Title (https://...)" if present
+        if (!url && title) {
+          const urlMatch = title.match(/(https?:\/\/[^\s)]+)/i);
+          if (urlMatch) {
+            url = urlMatch[1];
+            title = title
+              .replace(urlMatch[0], '')
+              .replace(/[\s|()-]+$/, '')
+              .trim();
+          }
+        }
+
+        // Handle Google Sheets =HYPERLINK("url","title") if exported raw
+        const hypMatch = title.match(/^=HYPERLINK\("([^"]+)","([^"]+)"\)$/i);
+        if (hypMatch) {
+          url = url || hypMatch[1];
+          title = hypMatch[2];
+        }
+
+        return { title, url };
+      }
+
+      function normalizeRecipeRow(row, idx) {
+        const rawTitle = getField(row, ['Recipe Title', 'Recipe', 'Title', 'Name', 'Dish']);
+        const rawUrl = getField(row, ['Recipe Link', 'Link', 'URL', 'Url', 'Web Link']);
+        const { title, url } = extractTitleAndUrl(rawTitle, rawUrl);
+        if (!title) return null;
+
+        const se = parseSeasonEpisode(
+          getField(row, ['S/E', 'SE', 'Ep', 'Episode Code']),
+          getField(row, ['Season', 'Show Season']),
+          getField(row, ['Episode', 'Show Episode'])
+        );
+
+        const chefInfo = resolveChef(getField(row, ['Chef', 'Talent', 'Host']));
+        const menuCat = splitTags(getField(row, ['Menu_Cat', 'Menu Category']), getField(row, ['Menu_Cat2']));
+        const subcategory = splitTags(getField(row, ['Subcategory', 'Sub_Cat', 'Subcat']));
+        const subtype = splitTags(getField(row, ['Subtype', 'Sub_Type']));
+        const meal = splitTags(getField(row, ['Meal', 'Meal Type']));
+        const proCat = splitTags(getField(row, ['Pro_Cat', 'Protein Category']));
+        const proSubcat = splitTags(getField(row, ['Pro', 'Protein']), getField(row, ['Pro_Subcat', 'Protein Subcategory']));
+        const gRegion = splitTags(getField(row, ['G_Region', 'Region']));
+        const geo = splitTags(getField(row, ['Geo', 'Culture', 'Cuisine']));
+        const seasonTag = splitTags(getField(row, ['Season1', 'Time of Year']), getField(row, ['Season2']));
+        const occasion = splitTags(getField(row, ['Occasion']), getField(row, ['Occasion2']));
+
+        const searchBlob = [
+          title,
+          chefInfo.name,
+          chefInfo.code,
+          se.label,
+          ...menuCat,
+          ...subcategory,
+          ...subtype,
+          ...meal,
+          ...proCat,
+          ...proSubcat,
+          ...gRegion,
+          ...geo,
+          ...seasonTag,
+          ...occasion
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return {
+          id: `r-${idx}`,
+          kind: 'recipes',
+          title,
+          url,
+          chef: chefInfo.name,
+          chefCode: chefInfo.code,
+          chefImg: chefInfo.img,
+          season: se.season,
+          episode: se.episode,
+          seasonNum: se.season ? [`Season ${se.season}`] : [],
+          epLabel: se.label,
+          epSortKey: se.sortKey,
+          menuCat,
+          subcategory,
+          subtype,
+          meal,
+          proCat,
+          proSubcat,
+          gRegion,
+          geo,
+          seasonTag,
+          occasion,
+          cardTags: [...menuCat, ...subtype, ...meal].slice(0, 5),
+          accentTags: [...proSubcat, ...geo].slice(0, 2),
+          searchBlob
+        };
+      }
+
+      function normalizeDrinkRow(row, idx) {
+        const rawTitle = getField(row, ['Recipe Title', 'Drink Title', 'Title', 'Recipe', 'Name']);
+        const rawUrl = getField(row, ['Recipe Link', 'Link', 'URL', 'Url']);
+        const { title, url } = extractTitleAndUrl(rawTitle, rawUrl);
+        if (!title) return null;
+
+        const se = parseSeasonEpisode(
+          getField(row, ['S/E', 'SE']),
+          getField(row, ['Season']),
+          getField(row, ['Episode'])
+        );
+
+        const chefInfo = resolveChef(getField(row, ['Chef', 'Talent', 'Host']));
+        const baseSpirit = splitTags(getField(row, ['Base Spirit', 'Spirit']));
+        const modifier = splitTags(getField(row, ['Modifier', 'Secondary Liqueur', 'Modifiers']));
+        const type = splitTags(getField(row, ['Type', 'Drink Type', 'Archetype']));
+        const format = splitTags(getField(row, ['Format', 'Style']));
+        const flavorProfile = splitTags(getField(row, ['Flavor Profile', 'Flavor']));
+        const occasion = splitTags(getField(row, ['Occasion']));
+        const timeOfYear = splitTags(getField(row, ['Time of Year', 'Seasonality']));
+
+        const searchBlob = [
+          title,
+          chefInfo.name,
+          chefInfo.code,
+          se.label,
+          ...baseSpirit,
+          ...modifier,
+          ...type,
+          ...format,
+          ...flavorProfile,
+          ...occasion,
+          ...timeOfYear
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return {
+          id: `d-${idx}`,
+          kind: 'drinks',
+          title,
+          url,
+          chef: chefInfo.name,
+          chefCode: chefInfo.code,
+          chefImg: chefInfo.img,
+          season: se.season,
+          episode: se.episode,
+          seasonNum: se.season ? [`Season ${se.season}`] : [],
+          epLabel: se.label,
+          epSortKey: se.sortKey,
+          baseSpirit,
+          modifier,
+          type,
+          format,
+          flavorProfile,
+          occasion,
+          timeOfYear,
+          cardTags: [...baseSpirit, ...type, ...format].slice(0, 4),
+          accentTags: [...flavorProfile, ...timeOfYear].slice(0, 2),
+          searchBlob
+        };
+      }
+
+      /* =========================================================
+         DATA LOADING
+         ========================================================= */
+      async function loadAllData() {
+        try {
+          const [mainRes, drinksRes] = await Promise.all([
+            fetch(MAIN_CSV_URL),
+            fetch(DRINKS_CSV_URL)
+          ]);
+
+          if (mainRes.ok) {
+            const mainText = await mainRes.text();
+            state.recipes = parseCSV(mainText)
+              .map(normalizeRecipeRow)
+              .filter(Boolean);
+          }
+
+          if (drinksRes.ok) {
+            const drinksText = await drinksRes.text();
+            state.drinks = parseCSV(drinksText)
+              .map(normalizeDrinkRow)
+              .filter(Boolean);
+          }
+
+          state.loaded = true;
+          updateCounts();
+          els.loadingState.classList.add('hidden');
+          renderCurrentMode();
+        } catch (err) {
+          console.error('Failed to load Google Sheets CSV data:', err);
+          els.loadingState.innerHTML = `
+            <h3>Unable to load recipe feeds</h3>
+            <p>Please check your internet connection and refresh the page.</p>
+          `;
+        }
+      }
+
+      function updateCounts() {
+        els.countRecipes.textContent = state.recipes.length ? `(${state.recipes.length.toLocaleString()})` : '';
+        els.countDrinks.textContent = state.drinks.length ? `(${state.drinks.length.toLocaleString()})` : '';
+        const chefCount = buildChefsList().length;
+        els.countChefs.textContent = chefCount ? `(${chefCount})` : '';
+      }
+
+      /* =========================================================
+         FILTERING & SORTING
+         ========================================================= */
+      function getItemFieldValues(item, key) {
+        if (key === 'chef') return item.chef ? [item.chef] : [];
+        const val = item[key];
+        return Array.isArray(val) ? val : val ? [val] : [];
+      }
+
+      function buildFilterDrawer() {
+        if (state.mode === 'chefs') return;
+        const schema = FILTER_SCHEMAS[state.mode];
+        const dataset = state.mode === 'recipes' ? state.recipes : state.drinks;
+        const activeFilters = state.filters[state.mode];
+
+        els.drawerTitle.textContent =
+          state.mode === 'recipes' ? 'Intelligent Filtering — Main Recipes' : 'Intelligent Filtering — Drinks';
+
+        els.drawerGrid.innerHTML = '';
+
+        schema.forEach((field) => {
+          // If this filter depends on a parent filter, narrow options using matching parent rows
+          let sourceRows = dataset;
+          if (field.dependsOn && activeFilters[field.dependsOn]) {
+            const parentVal = activeFilters[field.dependsOn];
+            sourceRows = dataset.filter((item) =>
+              getItemFieldValues(item, field.dependsOn).includes(parentVal)
+            );
+          }
+
+          const optionSet = new Set();
+          sourceRows.forEach((item) => {
+            getItemFieldValues(item, field.key).forEach((v) => optionSet.add(v));
+          });
+
+          let options = Array.from(optionSet);
+          if (field.isNumericDesc) {
+            options.sort((a, b) => {
+              const na = parseInt(a.replace(/\D/g, ''), 10) || 0;
+              const nb = parseInt(b.replace(/\D/g, ''), 10) || 0;
+              return nb - na;
+            });
+          } else {
+            options.sort((a, b) => a.localeCompare(b));
+          }
+
+          const group = document.createElement('div');
+          group.className = 'filter-group';
+
+          const label = document.createElement('label');
+          label.className = 'filter-label';
+          label.setAttribute('for', `filter-${field.key}`);
+          label.textContent = field.label;
+
+          const select = document.createElement('select');
+          select.className = 'filter-select';
+          select.id = `filter-${field.key}`;
+          select.dataset.filterKey = field.key;
+
+          const defaultOpt = document.createElement('option');
+          defaultOpt.value = '';
+          defaultOpt.textContent = `All ${field.label}s`;
+          select.appendChild(defaultOpt);
+
+          options.forEach((optVal) => {
+            const opt = document.createElement('option');
+            opt.value = optVal;
+            opt.textContent = optVal;
+            if (activeFilters[field.key] === optVal) opt.selected = true;
+            select.appendChild(opt);
+          });
+
+          select.addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (val) {
+              activeFilters[field.key] = val;
+            } else {
+              delete activeFilters[field.key];
+            }
+
+            // Clear dependent child filters if parent changed
+            schema.forEach((child) => {
+              if (child.dependsOn === field.key) {
+                delete activeFilters[child.key];
+              }
+            });
+
+            state.visibleCount = PAGE_SIZE;
+            buildFilterDrawer();
+            applyFiltersAndRender();
+          });
+
+          group.appendChild(label);
+          group.appendChild(select);
+          els.drawerGrid.appendChild(group);
+        });
+      }
+
+      function applyFiltersAndRender() {
+        if (state.mode === 'chefs') {
+          renderChefsDirectory();
+          return;
+        }
+
+        const dataset = state.mode === 'recipes' ? state.recipes : state.drinks;
+        const activeFilters = state.filters[state.mode];
+        const query = state.search.trim().toLowerCase();
+
+        let results = dataset.filter((item) => {
+          if (query && !item.searchBlob.includes(query)) return false;
+          for (const [key, selectedVal] of Object.entries(activeFilters)) {
+            if (!selectedVal) continue;
+            const itemVals = getItemFieldValues(item, key);
+            if (!itemVals.includes(selectedVal)) return false;
+          }
+          return true;
+        });
+
+        // Sort
+        results.sort((a, b) => {
+          switch (state.sort) {
+            case 'ep-asc':
+              return (a.epSortKey - b.epSortKey) || a.title.localeCompare(b.title);
+            case 'title-asc':
+              return a.title.localeCompare(b.title);
+            case 'title-desc':
+              return b.title.localeCompare(a.title);
+            case 'ep-desc':
+            default:
+              return (b.epSortKey - a.epSortKey) || a.title.localeCompare(b.title);
+          }
+        });
+
+        state.filtered = results;
+        renderFilterSummary();
+        renderCardsGrid();
+      }
+
+      function renderFilterSummary() {
+        const activeFilters = state.filters[state.mode];
+        const schema = FILTER_SCHEMAS[state.mode];
+        const filterEntries = Object.entries(activeFilters).filter(([, v]) => Boolean(v));
+        const activeCount = filterEntries.length;
+
+        els.filterCountBadge.textContent = activeCount;
+        els.filterCountBadge.classList.toggle('visible', activeCount > 0);
+        els.clearAllBtn.classList.toggle('hidden', activeCount === 0 && !state.search.trim());
+        els.searchClear.classList.toggle('visible', state.search.length > 0);
+
+        const total = state.mode === 'recipes' ? state.recipes.length : state.drinks.length;
+        const noun = state.mode === 'recipes' ? 'recipes' : 'drinks';
+        const summaryHtml = `Showing <strong>${state.filtered.length.toLocaleString()}</strong> of ${total.toLocaleString()} ${noun}`;
+        els.resultsCount.innerHTML = summaryHtml;
+        els.drawerSummary.innerHTML = summaryHtml;
+
+        els.activeChips.innerHTML = '';
+        filterEntries.forEach(([key, value]) => {
+          const meta = schema.find((s) => s.key === key);
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.innerHTML = `${meta ? meta.label : key}: ${escapeHtml(value)} <button type="button" aria-label="Remove filter">×</button>`;
+          chip.querySelector('button').addEventListener('click', () => {
+            delete activeFilters[key];
+            state.visibleCount = PAGE_SIZE;
+            buildFilterDrawer();
+            applyFiltersAndRender();
+          });
+          els.activeChips.appendChild(chip);
+        });
+      }
+
+      /* =========================================================
+         CARDS RENDERING
+         ========================================================= */
+      function renderCardsGrid() {
+        els.chefsGrid.classList.add('hidden');
+
+        if (state.filtered.length === 0) {
+          els.cardsGrid.classList.add('hidden');
+          els.loadMoreWrap.classList.add('hidden');
+          els.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+        els.cardsGrid.classList.remove('hidden');
+
+        const slice = state.filtered.slice(0, state.visibleCount);
+        const frag = document.createDocumentFragment();
+
+        slice.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'recipe-card';
+
+          const tagsHtml = [
+            ...item.cardTags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`),
+            ...item.accentTags.map((t) => `<span class="tag tag-accent">${escapeHtml(t)}</span>`)
+          ].join('');
+
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <div class="chef-pill">
+                  <img
+                    src="${escapeAttr(item.chefImg)}"
+                    alt="${escapeAttr(item.chef)}"
+                    class="chef-avatar"
+                    loading="lazy"
+                    data-fallback="assets/chefs/Kitchen.png"
+                  />
+                  <span class="chef-name">${escapeHtml(item.chef)}</span>
+                </div>
+                ${item.epLabel ? `<span class="ep-badge">${escapeHtml(item.epLabel)}</span>` : ''}
+              </div>
+              <h3 class="card-title" style="margin-top:0.7rem;">${escapeHtml(item.title)}</h3>
+              ${tagsHtml ? `<div class="card-tags" style="margin-top:0.7rem;">${tagsHtml}</div>` : ''}
+            </div>
+            <div class="card-footer">
+              <span>View Details</span>
+              <span>${item.url ? 'Recipe Link ↗' : '→'}</span>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openDetailModal(item));
+          frag.appendChild(card);
+        });
+
+        els.cardsGrid.innerHTML = '';
+        els.cardsGrid.appendChild(frag);
+        attachImageFallbacks(els.cardsGrid);
+
+        if (state.filtered.length > state.visibleCount) {
+          els.loadMoreWrap.classList.remove('hidden');
+          els.loadMoreBtn.textContent = `Load More (${(state.filtered.length - state.visibleCount).toLocaleString()} remaining)`;
+        } else {
+          els.loadMoreWrap.classList.add('hidden');
+        }
+      }
+
+      /* =========================================================
+         CHEFS DIRECTORY
+         ========================================================= */
+      function buildChefsList() {
+        const map = new Map();
+
+        const record = (item, type) => {
+          const key = item.chef;
+          if (!map.has(key)) {
+            map.set(key, {
+              name: item.chef,
+              img: item.chefImg,
+              recipes: 0,
+              drinks: 0
+            });
+          }
+          const entry = map.get(key);
+          if (type === 'recipes') entry.recipes++;
+          else entry.drinks++;
+        };
+
+        state.recipes.forEach((r) => record(r, 'recipes'));
+        state.drinks.forEach((d) => record(d, 'drinks'));
+
+        return Array.from(map.values()).sort(
+          (a, b) => (b.recipes + b.drinks) - (a.recipes + a.drinks)
+        );
+      }
+
+      function renderChefsDirectory() {
+        els.cardsGrid.classList.add('hidden');
+        els.emptyState.classList.add('hidden');
+        els.loadMoreWrap.classList.add('hidden');
+        els.chefsGrid.classList.remove('hidden');
+
+        const chefs = buildChefsList();
+        const frag = document.createDocumentFragment();
+
+        chefs.forEach((chef) => {
+          const card = document.createElement('div');
+          card.className = 'chef-card';
+          card.innerHTML = `
+            <img
+              src="${escapeAttr(chef.img)}"
+              alt="${escapeAttr(chef.name)}"
+              class="chef-card-avatar"
+              loading="lazy"
+              data-fallback="assets/chefs/Kitchen.png"
+            />
+            <h3 class="chef-card-name">${escapeHtml(chef.name)}</h3>
+            <div class="chef-card-stats">
+              <span>${chef.recipes.toLocaleString()} Recipes</span>
+              <span>•</span>
+              <span>${chef.drinks.toLocaleString()} Drinks</span>
+            </div>
+            <div class="chef-card-actions">
+              <button type="button" class="btn btn-primary" data-action="recipes" ${chef.recipes === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Recipes</button>
+              <button type="button" class="btn" data-action="drinks" ${chef.drinks === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Drinks</button>
+            </div>
+          `;
+
+          card.querySelector('[data-action="recipes"]').addEventListener('click', () => {
+            if (chef.recipes === 0) return;
+            state.filters.recipes = { chef: chef.name };
+            switchMode('recipes');
+          });
+
+          card.querySelector('[data-action="drinks"]').addEventListener('click', () => {
+            if (chef.drinks === 0) return;
+            state.filters.drinks = { chef: chef.name };
+            switchMode('drinks');
+          });
+
+          frag.appendChild(card);
+        });
+
+        els.chefsGrid.innerHTML = '';
+        els.chefsGrid.appendChild(frag);
+        attachImageFallbacks(els.chefsGrid);
+      }
+
+      /* =========================================================
+         DETAIL MODAL
+         ========================================================= */
+      function openDetailModal(item) {
+        els.modalChef.innerHTML = `
+          <img src="${escapeAttr(item.chefImg)}" alt="${escapeAttr(item.chef)}" data-fallback="assets/chefs/Kitchen.png" />
+          <div>
+            <div style="font-weight:700;font-size:0.95rem;">${escapeHtml(item.chef)}</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">${escapeHtml(item.epLabel || 'The Kitchen')}</div>
+          </div>
+        `;
+        attachImageFallbacks(els.modalChef);
+
+        els.modalTitle.textContent = item.title;
+
+        const fields =
+          item.kind === 'recipes'
+            ? [
+                ['Menu Category', item.menuCat],
+                ['Subcategory', item.subcategory],
+                ['Subtype', item.subtype],
+                ['Meal', item.meal],
+                ['Protein Category', item.proCat],
+                ['Protein', item.proSubcat],
+                ['Region', item.gRegion],
+                ['Cuisine / Culture', item.geo],
+                ['Time of Year', item.seasonTag],
+                ['Occasion', item.occasion]
+              ]
+            : [
+                ['Base Spirit', item.baseSpirit],
+                ['Modifier', item.modifier],
+                ['Type', item.type],
+                ['Format', item.format],
+                ['Flavor Profile', item.flavorProfile],
+                ['Occasion', item.occasion],
+                ['Time of Year', item.timeOfYear]
+              ];
+
+        els.modalMetaGrid.innerHTML = fields
+          .filter(([, vals]) => vals && vals.length > 0)
+          .map(
+            ([label, vals]) => `
+              <div class="modal-meta-item">
+                <div class="modal-meta-label">${escapeHtml(label)}</div>
+                <div class="modal-meta-value">${escapeHtml(vals.join(', '))}</div>
+              </div>
+            `
+          )
+          .join('');
+
+        els.modalActions.innerHTML = item.url
+          ? `<a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">Open Full Recipe ↗</a>`
+          : `<span style="font-size:0.85rem;color:var(--text-muted);">No external recipe link recorded for this entry.</span>`;
+
+        els.detailModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDetailModal() {
+        els.detailModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      /* =========================================================
+         MODE SWITCHING & UTILITIES
+         ========================================================= */
+      function switchMode(mode) {
+        state.mode = mode;
+        state.visibleCount = PAGE_SIZE;
+
+        els.navTabs.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.mode === mode);
+        });
+
+        const isChefs = mode === 'chefs';
+        els.controlsSection.classList.toggle('hidden', isChefs);
+        els.megaDrawer.classList.remove('open');
+
+        if (mode === 'recipes') {
+          els.searchInput.placeholder = 'Search recipes, chefs, proteins, cuisines, occasions...';
+        } else if (mode === 'drinks') {
+          els.searchInput.placeholder = 'Search cocktails, base spirits, modifiers, flavors...';
+        }
+
+        renderCurrentMode();
+      }
+
+      function renderCurrentMode() {
+        if (!state.loaded) return;
+        if (state.mode === 'chefs') {
+          renderChefsDirectory();
+        } else {
+          buildFilterDrawer();
+          applyFiltersAndRender();
+        }
+      }
+
+      function resetCurrentFilters() {
+        state.search = '';
+        els.searchInput.value = '';
+        if (state.mode !== 'chefs') {
+          state.filters[state.mode] = {};
+        }
+        state.visibleCount = PAGE_SIZE;
+        buildFilterDrawer();
+        applyFiltersAndRender();
+      }
+
+      function attachImageFallbacks(root) {
+        root.querySelectorAll('img[data-fallback]').forEach((img) => {
+          if (img.dataset.fallbackBound) return;
+          img.dataset.fallbackBound = '1';
+          img.addEventListener('error', () => {
+            const fallback = img.dataset.fallback;
+            if (img.getAttribute('src') !== fallback) {
+              img.setAttribute('src', fallback);
+            }
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str);
+      }
+
+      /* =========================================================
+         EVENT LISTENERS & BOOTSTRAP
+         ========================================================= */
+      els.themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      els.brandHome.addEventListener('click', () => {
+        state.search = '';
+        els.searchInput.value = '';
+        state.filters.recipes = {};
+        state.filters.drinks = {};
+        switchMode('recipes');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      els.navTabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchMode(tab.dataset.mode));
+      });
+
+      els.searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        state.visibleCount = PAGE_SIZE;
+        applyFiltersAndRender();
+      });
+
+      els.searchClear.addEventListener('click', () => {
+        state.search = '';
+        els.searchInput.value = '';
+        state.visibleCount = PAGE_SIZE;
+        applyFiltersAndRender();
+        els.searchInput.focus();
+      });
+
+      els.sortSelect.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        state.visibleCount = PAGE_SIZE;
+        applyFiltersAndRender();
+      });
+
+      els.toggleDrawerBtn.addEventListener('click', () => {
+        els.megaDrawer.classList.toggle('open');
+      });
+
+      els.closeDrawerBtn.addEventListener('click', () => {
+        els.megaDrawer.classList.remove('open');
+      });
+
+      els.drawerDoneBtn.addEventListener('click', () => {
+        els.megaDrawer.classList.remove('open');
+      });
+
+      els.drawerResetBtn.addEventListener('click', resetCurrentFilters);
+      els.clearAllBtn.addEventListener('click', resetCurrentFilters);
+      els.emptyResetBtn.addEventListener('click', resetCurrentFilters);
+
+      els.loadMoreBtn.addEventListener('click', () => {
+        state.visibleCount += PAGE_SIZE;
+        renderCardsGrid();
+      });
+
+      els.modalCloseBtn.addEventListener('click', closeDetailModal);
+      els.detailModal.addEventListener('click', (e) => {
+        if (e.target === els.detailModal) closeDetailModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && els.detailModal.classList.contains('open')) {
+          closeDetailModal();
+        }
+      });
+
+      // Init
+      attachImageFallbacks(document);
+      initTheme();
+      loadAllData();
+    })();
+  </script>
+</body>
+</html>
