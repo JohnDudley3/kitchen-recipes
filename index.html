@@ -1513,8 +1513,7 @@
         recipes: [
           { key: 'chef', label: 'Chef / Talent', allLabel: 'All Chefs' },
           { key: 'menuCat', label: 'Menu Category', allLabel: 'All Menu Categories' },
-          { key: 'subcategory', label: 'Subcategory', allLabel: 'All Subcategories' },
-          { key: 'subtype', label: 'Subtype', allLabel: 'All Subtypes' },
+          { key: 'subtype', label: 'Type', allLabel: 'All Types' },
           { key: 'meal', label: 'Meal', allLabel: 'All Meals' },
           { key: 'proCat', label: 'Protein Category', allLabel: 'All Protein Categories' },
           { key: 'proSubcat', label: 'Protein / Subcategory', allLabel: 'All Proteins', dependsOn: 'proCat' },
@@ -1797,6 +1796,21 @@
         return Array.from(set);
       }
 
+      function dedupeTags(values, excludeList = []) {
+        const seen = new Set(excludeList.map((s) => String(s || '').trim().toLowerCase()).filter(Boolean));
+        const result = [];
+        values.forEach((v) => {
+          const clean = String(v || '').trim();
+          if (!clean) return;
+          const key = clean.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            result.push(clean);
+          }
+        });
+        return result;
+      }
+
       function parseSeasonEpisode(seRaw, seasonRaw, episodeRaw) {
         let season = parseInt(String(seasonRaw || '').replace(/\D/g, ''), 10) || 0;
         let episode = parseInt(String(episodeRaw || '').replace(/\D/g, ''), 10) || 0;
@@ -1893,7 +1907,6 @@
           getField(row, ['Menu_Cat2']),
           getField(row, ['all_menu_cats'])
         );
-        const subcategory = splitTags(getField(row, ['Subcategory', 'Sub_Cat', 'Subcat']));
         const subtype = splitTags(getField(row, ['Subtype', 'Sub_Type']));
         const meal = splitTags(getField(row, ['Meal', 'Meal Type']));
         const proCat = splitTags(getField(row, ['Pro_Cat', 'Protein Category']));
@@ -1918,7 +1931,6 @@
           chefInfo.code,
           se.label,
           ...menuCat,
-          ...subcategory,
           ...subtype,
           ...meal,
           ...proCat,
@@ -1933,6 +1945,9 @@
         ]
           .join(' ')
           .toLowerCase();
+
+        const cardTags = dedupeTags([...menuCat, ...subtype, ...methods]).slice(0, 5);
+        const accentTags = dedupeTags([...proSubcat, ...geo], cardTags).slice(0, 2);
 
         return {
           id: `r-${idx}`,
@@ -1952,7 +1967,6 @@
           epLabel: se.label,
           epSortKey: se.sortKey,
           menuCat,
-          subcategory,
           subtype,
           meal,
           proCat,
@@ -1965,8 +1979,8 @@
           occasion,
           hasVideo,
           accompaniments,
-          cardTags: [...menuCat, ...subtype, ...meal].slice(0, 5),
-          accentTags: [...proSubcat, ...geo].slice(0, 2),
+          cardTags,
+          accentTags,
           searchBlob
         };
       }
@@ -2016,6 +2030,9 @@
           .join(' ')
           .toLowerCase();
 
+        const cardTags = dedupeTags([...baseSpirit, ...type, ...format]).slice(0, 4);
+        const accentTags = dedupeTags([...flavorProfile, ...timeOfYear], cardTags).slice(0, 2);
+
         return {
           id: `d-${idx}`,
           kind: 'drinks',
@@ -2041,8 +2058,8 @@
           occasion,
           timeOfYear,
           isZeroProof,
-          cardTags: [...baseSpirit, ...type, ...format].slice(0, 4),
-          accentTags: [...flavorProfile, ...timeOfYear].slice(0, 2),
+          cardTags,
+          accentTags,
           searchBlob
         };
       }
@@ -2075,8 +2092,8 @@
               cleanName.toLowerCase() === rec.title.toLowerCase();
 
             const style = classifySauceStyle(cleanName);
-            const sauceTags = [style, ...rec.geo].slice(0, 3);
-            const pairingTags = [...rec.proSubcat, ...rec.proCat].slice(0, 2);
+            const sauceTags = dedupeTags([style, ...rec.geo]).slice(0, 3);
+            const pairingTags = dedupeTags([...rec.proSubcat, ...rec.proCat], sauceTags).slice(0, 2);
 
             const searchBlob = [
               cleanName,
@@ -2538,8 +2555,7 @@
           fields = [
             ['Accompaniment / Sauce', item.accompaniments],
             ['Menu Category', item.menuCat],
-            ['Subcategory', item.subcategory],
-            ['Subtype', item.subtype],
+            ['Type', item.subtype],
             ['Meal', item.meal],
             ['Protein Category', item.proCat],
             ['Protein', item.proSubcat],
