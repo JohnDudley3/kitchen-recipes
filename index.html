@@ -117,7 +117,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
 
@@ -159,22 +159,23 @@
       padding: 0.25rem;
       border-radius: 999px;
       border: 1px solid var(--border);
-      gap: 0.2rem;
+      gap: 0.15rem;
     }
 
     .nav-tab {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 0.45rem 1rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .nav-tab:hover {
@@ -188,7 +189,7 @@
     }
 
     .nav-count {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       opacity: 0.85;
       font-weight: 700;
     }
@@ -196,7 +197,30 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
+    }
+
+    .pair-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: #FFFFFF;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+
+    .pair-btn:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      transform: translateY(-1px);
     }
 
     .theme-toggle {
@@ -206,12 +230,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.48rem 0.95rem;
+      padding: 0.48rem 0.9rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .theme-toggle:hover {
@@ -308,6 +333,11 @@
     .btn:hover {
       border-color: var(--border-strong);
       background: var(--surface-alt);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .btn-primary {
@@ -408,7 +438,7 @@
 
     .filter-select {
       width: 100%;
-      padding: 0.62rem 2.35rem 0.62rem 0.85rem;
+      padding: 0.62rem 42px 0.62rem 0.85rem;
       border-radius: 10px;
       border: 1px solid var(--border);
       background-color: var(--bg);
@@ -419,7 +449,7 @@
       -webkit-appearance: none;
       background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
                         linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
-      background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+      background-position: calc(100% - 19px) 50%, calc(100% - 14px) 50%;
       background-size: 5px 5px, 5px 5px;
       background-repeat: no-repeat;
     }
@@ -493,7 +523,7 @@
     }
 
     /* =========================================================
-       CARDS GRID
+       CARDS GRID (RECIPES, DRINKS & SAUCES)
        ========================================================= */
     .cards-grid {
       display: grid;
@@ -566,11 +596,48 @@
       flex-shrink: 0;
     }
 
+    .source-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .source-badge.standalone {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .source-badge.embedded {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
     .card-title {
       font-size: 1.14rem;
       font-weight: 700;
       line-height: 1.3;
       color: var(--text);
+    }
+
+    .sauce-parent {
+      margin-top: 0.45rem;
+      padding: 0.48rem 0.68rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .sauce-parent strong {
+      color: var(--text);
+      font-weight: 600;
     }
 
     .card-tags {
@@ -739,7 +806,7 @@
     }
 
     /* =========================================================
-       DETAIL MODAL
+       MODALS (DETAIL MODAL & RANDOMIZER MODAL)
        ========================================================= */
     .modal-backdrop {
       position: fixed;
@@ -768,6 +835,11 @@
       box-shadow: var(--shadow-lg);
       padding: 1.5rem;
       position: relative;
+    }
+
+    .modal-card.modal-wide {
+      max-width: 880px;
+      padding: 1.5rem 1.6rem;
     }
 
     .modal-close {
@@ -849,8 +921,240 @@
       flex-wrap: wrap;
     }
 
+    /* =========================================================
+       DINNER & A DRINK RANDOMIZER STYLES
+       ========================================================= */
+    .rand-header {
+      margin-bottom: 1.1rem;
+      padding-right: 2.2rem;
+    }
+
+    .rand-header h2 {
+      font-size: 1.55rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .rand-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .rand-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 1.15rem;
+    }
+
+    .rand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 0.22rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      gap: 0.15rem;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rand-subcontrols {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .rand-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .rand-select-wrap label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .rand-select-wrap .filter-select {
+      width: auto;
+      min-width: 155px;
+      padding: 0.45rem 42px 0.45rem 0.78rem;
+      font-size: 0.83rem;
+      background-color: var(--surface);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .rand-match-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+    }
+
+    .rand-pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pair-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pair-card.locked {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .pair-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .pair-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+    }
+
+    .pair-card-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 0.32rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .icon-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .pair-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 0.42rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .rand-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
     .hidden {
       display: none !important;
+    }
+
+    @media (max-width: 760px) {
+      .rand-pair-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 680px) {
@@ -861,12 +1165,13 @@
         order: 3;
         width: 100%;
         justify-content: space-between;
+        overflow-x: auto;
       }
       .nav-tab {
         flex: 1;
         justify-content: center;
-        padding: 0.45rem 0.5rem;
-        font-size: 0.82rem;
+        padding: 0.45rem 0.45rem;
+        font-size: 0.79rem;
       }
       .cards-grid {
         grid-template-columns: 1fr;
@@ -898,12 +1203,19 @@
         <button type="button" class="nav-tab" data-mode="drinks">
           Drinks <span class="nav-count" id="countDrinks"></span>
         </button>
+        <button type="button" class="nav-tab" data-mode="sauces">
+          Sauces <span class="nav-count" id="countSauces"></span>
+        </button>
         <button type="button" class="nav-tab" data-mode="chefs">
           Chefs <span class="nav-count" id="countChefs"></span>
         </button>
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="pair-btn" id="openRandomizerBtn" title="Dinner & a Drink Randomizer">
+          <span>🎲</span>
+          <span>Pair a Meal</span>
+        </button>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
           <span id="themeIcon">🌙</span>
           <span id="themeLabel">Dark</span>
@@ -914,7 +1226,7 @@
 
   <!-- MAIN CONTENT -->
   <main class="main-wrap">
-    <!-- CONTROLS (Shown on Recipes & Drinks) -->
+    <!-- CONTROLS (Shown on Recipes, Drinks & Sauces) -->
     <section id="controlsSection">
       <div class="controls-bar">
         <div class="search-box">
@@ -971,7 +1283,7 @@
       <div class="state-box" id="loadingState">
         <div class="spinner"></div>
         <h3>Loading the Kitchen Archive...</h3>
-        <p>Fetching live recipes and cocktails from Google Sheets.</p>
+        <p>Fetching live recipes, cocktails, and sauces from Google Sheets.</p>
       </div>
       <div class="cards-grid hidden" id="cardsGrid"></div>
       <div class="chefs-grid hidden" id="chefsGrid"></div>
@@ -994,8 +1306,86 @@
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close details">✕</button>
       <div class="modal-chef" id="modalChef"></div>
       <h2 class="modal-title" id="modalTitle"></h2>
+      <div id="modalSubtitle"></div>
       <div class="modal-meta-grid" id="modalMetaGrid"></div>
       <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- DINNER & A DRINK RANDOMIZER MODAL -->
+  <div class="modal-backdrop" id="randomizerModal" role="dialog" aria-modal="true" aria-labelledby="randModalTitle">
+    <div class="modal-card modal-wide">
+      <button type="button" class="modal-close" id="randCloseBtn" aria-label="Close randomizer">✕</button>
+      <div class="rand-header">
+        <h2 id="randModalTitle">Dinner &amp; a Drink Randomizer</h2>
+        <p>Spin a cohesive 1 Food + 1 Drink pairing from the archive. Lock either side to re-roll just the other.</p>
+      </div>
+
+      <div class="rand-controls">
+        <div class="rand-row">
+          <div class="segmented" id="randModeTabs" role="tablist" aria-label="Pairing mode">
+            <button type="button" class="seg-btn active" data-rand-mode="vibe">By Vibe</button>
+            <button type="button" class="seg-btn" data-rand-mode="episode">Episode Match</button>
+            <button type="button" class="seg-btn" data-rand-mode="chef">Chef's Table</button>
+          </div>
+
+          <div class="segmented" id="randScopeTabs" role="tablist" aria-label="Meal scope">
+            <button type="button" class="seg-btn active" data-rand-scope="dinner">Dinner</button>
+            <button type="button" class="seg-btn" data-rand-scope="brunch">Brunch</button>
+            <button type="button" class="seg-btn" data-rand-scope="apps">Apps &amp; Drinks</button>
+          </div>
+        </div>
+
+        <div class="rand-row">
+          <div class="rand-subcontrols" id="randVibeControls">
+            <div class="rand-select-wrap">
+              <label for="randSeasonSelect">Season</label>
+              <select id="randSeasonSelect" class="filter-select">
+                <option value="">Any Season</option>
+                <option value="Spring">Spring</option>
+                <option value="Summer">Summer</option>
+                <option value="Fall">Fall</option>
+                <option value="Winter">Winter</option>
+              </select>
+            </div>
+            <div class="rand-select-wrap">
+              <label for="randOccasionSelect">Occasion</label>
+              <select id="randOccasionSelect" class="filter-select">
+                <option value="">Any Occasion</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rand-subcontrols hidden" id="randChefControls">
+            <div class="rand-select-wrap">
+              <label for="randChefSelect">Chef</label>
+              <select id="randChefSelect" class="filter-select">
+                <option value="">Any Chef</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="randZeroProofToggle" />
+            Include Zero-Proof Drinks
+          </label>
+        </div>
+      </div>
+
+      <div class="rand-match-banner hidden" id="randMatchBanner"></div>
+
+      <div class="rand-pair-grid">
+        <div class="pair-card" id="randFoodCard"></div>
+        <div class="pair-card" id="randDrinkCard"></div>
+      </div>
+
+      <div class="rand-footer">
+        <span class="results-count" id="randPoolSummary"></span>
+        <div style="display:flex; gap:0.55rem;">
+          <button type="button" class="btn" id="randUnlockBtn">Unlock Both</button>
+          <button type="button" class="btn btn-primary" id="randSpinBothBtn">🎲 Spin New Pair</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1089,7 +1479,6 @@
         const cleaned = (raw || '').trim();
         if (!cleaned) return CHEF_MAP.KITCHEN;
 
-        // Multi-chef collaborations (e.g. "JM | GZ", "AG / KL", "JM & SA") -> The Kitchen
         if (/[|/&,]|\band\b/i.test(cleaned)) {
           return CHEF_MAP.KITCHEN;
         }
@@ -1145,6 +1534,15 @@
           { key: 'occasion', label: 'Occasion', allLabel: 'All Occasions' },
           { key: 'timeOfYear', label: 'Time of Year', allLabel: 'All Times of Year' },
           { key: 'seasonNum', label: 'Show Season', allLabel: 'All Show Seasons', isNumericDesc: true }
+        ],
+        sauces: [
+          { key: 'sauceStyle', label: 'Sauce Style', allLabel: 'All Sauce Styles' },
+          { key: 'chef', label: 'Chef / Talent', allLabel: 'All Chefs' },
+          { key: 'proCat', label: 'Pairs With (Category)', allLabel: 'All Protein Categories' },
+          { key: 'proSubcat', label: 'Pairs With (Protein)', allLabel: 'All Proteins', dependsOn: 'proCat' },
+          { key: 'geo', label: 'Cuisine / Culture', allLabel: 'All Cuisines' },
+          { key: 'seasonTag', label: 'Time of Year', allLabel: 'All Times of Year' },
+          { key: 'occasion', label: 'Occasion', allLabel: 'All Occasions' }
         ]
       };
 
@@ -1155,14 +1553,31 @@
         mode: 'recipes',
         recipes: [],
         drinks: [],
+        sauces: [],
         filtered: [],
         visibleCount: PAGE_SIZE,
         search: '',
         filters: {
           recipes: {},
-          drinks: {}
+          drinks: {},
+          sauces: {}
         },
         loaded: false
+      };
+
+      const randState = {
+        mode: 'vibe', // 'vibe' | 'episode' | 'chef'
+        scope: 'dinner', // 'dinner' | 'brunch' | 'apps'
+        season: '',
+        occasion: '',
+        chef: '',
+        includeZeroProof: false,
+        food: null,
+        drink: null,
+        foodLocked: false,
+        drinkLocked: false,
+        foodNote: '',
+        drinkNote: ''
       };
 
       /* =========================================================
@@ -1173,7 +1588,9 @@
         navTabs: document.querySelectorAll('.nav-tab'),
         countRecipes: document.getElementById('countRecipes'),
         countDrinks: document.getElementById('countDrinks'),
+        countSauces: document.getElementById('countSauces'),
         countChefs: document.getElementById('countChefs'),
+        openRandomizerBtn: document.getElementById('openRandomizerBtn'),
         themeToggle: document.getElementById('themeToggle'),
         themeIcon: document.getElementById('themeIcon'),
         themeLabel: document.getElementById('themeLabel'),
@@ -1203,8 +1620,25 @@
         modalCloseBtn: document.getElementById('modalCloseBtn'),
         modalChef: document.getElementById('modalChef'),
         modalTitle: document.getElementById('modalTitle'),
+        modalSubtitle: document.getElementById('modalSubtitle'),
         modalMetaGrid: document.getElementById('modalMetaGrid'),
-        modalActions: document.getElementById('modalActions')
+        modalActions: document.getElementById('modalActions'),
+        randomizerModal: document.getElementById('randomizerModal'),
+        randCloseBtn: document.getElementById('randCloseBtn'),
+        randModeTabs: document.getElementById('randModeTabs'),
+        randScopeTabs: document.getElementById('randScopeTabs'),
+        randVibeControls: document.getElementById('randVibeControls'),
+        randChefControls: document.getElementById('randChefControls'),
+        randSeasonSelect: document.getElementById('randSeasonSelect'),
+        randOccasionSelect: document.getElementById('randOccasionSelect'),
+        randChefSelect: document.getElementById('randChefSelect'),
+        randZeroProofToggle: document.getElementById('randZeroProofToggle'),
+        randMatchBanner: document.getElementById('randMatchBanner'),
+        randFoodCard: document.getElementById('randFoodCard'),
+        randDrinkCard: document.getElementById('randDrinkCard'),
+        randPoolSummary: document.getElementById('randPoolSummary'),
+        randUnlockBtn: document.getElementById('randUnlockBtn'),
+        randSpinBothBtn: document.getElementById('randSpinBothBtn')
       };
 
       /* =========================================================
@@ -1355,7 +1789,7 @@
         values.forEach((val) => {
           if (!val) return;
           String(val)
-            .split(',')
+            .split(/[,|]/)
             .map((s) => s.trim())
             .filter(Boolean)
             .forEach((s) => set.add(s));
@@ -1394,6 +1828,7 @@
         return {
           season,
           episode,
+          epKey: season && episode ? `${season}-${episode}` : '',
           sortKey: season * 1000 + episode,
           label
         };
@@ -1423,6 +1858,21 @@
         return { title, url };
       }
 
+      function classifySauceStyle(name) {
+        const lower = String(name || '').toLowerCase();
+        if (/\bbutter\b/.test(lower)) return 'Butter';
+        if (/\b(vinaigrette|dressing)\b/.test(lower)) return 'Vinaigrette / Dressing';
+        if (/\b(aioli|crema|mayo|mayonnaise|remoulade|tartar|ranch|tzatziki)\b/.test(lower)) return 'Aioli / Crema';
+        if (/\b(glaze|reduction|gastrique|syrup|caramel)\b/.test(lower)) return 'Glaze / Reduction';
+        if (/\b(salsa|relish|chutney|pico|compote|mignonette)\b/.test(lower)) return 'Salsa / Relish';
+        if (/\b(pesto|chimichurri|gremolata|pistou)\b/.test(lower)) return 'Pesto / Herb Sauce';
+        if (/\b(dip|guacamole|hummus|spread|jam|tapenade)\b/.test(lower)) return 'Dip / Spread';
+        if (/\b(gravy|jus)\b/.test(lower)) return 'Gravy / Jus';
+        if (/\b(marinade|brine|rub)\b/.test(lower)) return 'Marinade / Rub';
+        if (/\b(sauce|ketchup|mustard|bbq|barbecue|ragu|bolognese|marinara|alfredo|bechamel|hollandaise|bearnaise)\b/.test(lower)) return 'Sauce';
+        return 'Other Accompaniment';
+      }
+
       function normalizeRecipeRow(row, idx) {
         const rawTitle =
           getField(row, ['Recipe Title', 'Recipe_Title', 'Recipe Name', 'Recipe_Name', 'Title', 'Dish', 'Dish Name', 'Recipe', 'Name']) ||
@@ -1438,16 +1888,29 @@
         );
 
         const chefInfo = resolveChef(getField(row, ['Chef', 'Talent', 'Host']));
-        const menuCat = splitTags(getField(row, ['Menu_Cat', 'Menu Category']), getField(row, ['Menu_Cat2']));
+        const menuCat = splitTags(
+          getField(row, ['Menu_Cat', 'Menu Category']),
+          getField(row, ['Menu_Cat2']),
+          getField(row, ['all_menu_cats'])
+        );
         const subcategory = splitTags(getField(row, ['Subcategory', 'Sub_Cat', 'Subcat']));
         const subtype = splitTags(getField(row, ['Subtype', 'Sub_Type']));
         const meal = splitTags(getField(row, ['Meal', 'Meal Type']));
         const proCat = splitTags(getField(row, ['Pro_Cat', 'Protein Category']));
         const proSubcat = splitTags(getField(row, ['Pro', 'Protein']), getField(row, ['Pro_Subcat', 'Protein Subcategory']));
+        const methods = splitTags(getField(row, ['method1']), getField(row, ['method2']), getField(row, ['all_methods']));
         const gRegion = splitTags(getField(row, ['G_Region', 'Region']));
         const geo = splitTags(getField(row, ['Geo', 'Culture', 'Cuisine']));
-        const seasonTag = splitTags(getField(row, ['Season1', 'Time of Year']), getField(row, ['Season2']));
-        const occasion = splitTags(getField(row, ['Occasion']), getField(row, ['Occasion2']));
+        const cuisineOrigin = getField(row, ['cuisine_origin']);
+        const seasonTag = splitTags(getField(row, ['Season1', 'Time of Year']), getField(row, ['Season2']), getField(row, ['all_seasons']));
+        const occasion = splitTags(getField(row, ['Occasion']), getField(row, ['Occasion2']), getField(row, ['all_occasions']));
+        const videoRaw = String(getField(row, ['video', 'Video']) || '').toUpperCase();
+        const hasVideo = videoRaw === 'TRUE' || videoRaw === 'Y' || videoRaw === 'YES';
+
+        const accompanimentRaw = getField(row, ['accompaniment', 'Accompaniment']);
+        const accompaniments = accompanimentRaw
+          ? accompanimentRaw.split(',').map((s) => s.trim()).filter(Boolean)
+          : [];
 
         const searchBlob = [
           title,
@@ -1460,10 +1923,13 @@
           ...meal,
           ...proCat,
           ...proSubcat,
+          ...methods,
           ...gRegion,
           ...geo,
+          cuisineOrigin,
           ...seasonTag,
-          ...occasion
+          ...occasion,
+          ...accompaniments
         ]
           .join(' ')
           .toLowerCase();
@@ -1481,6 +1947,7 @@
           chefBio: chefInfo.bio,
           season: se.season,
           episode: se.episode,
+          epKey: se.epKey,
           seasonNum: se.season ? [`Season ${se.season}`] : [],
           epLabel: se.label,
           epSortKey: se.sortKey,
@@ -1490,10 +1957,14 @@
           meal,
           proCat,
           proSubcat,
+          methods,
           gRegion,
           geo,
+          cuisineOrigin,
           seasonTag,
           occasion,
+          hasVideo,
+          accompaniments,
           cardTags: [...menuCat, ...subtype, ...meal].slice(0, 5),
           accentTags: [...proSubcat, ...geo].slice(0, 2),
           searchBlob
@@ -1522,6 +1993,12 @@
         const flavorProfile = splitTags(getField(row, ['Flavor Profile', 'Flavor']));
         const occasion = splitTags(getField(row, ['Occasion']));
         const timeOfYear = splitTags(getField(row, ['Time of Year', 'Seasonality']));
+
+        const spiritText = [...baseSpirit, ...type, ...format, title].join(' ').toLowerCase();
+        const isZeroProof =
+          /\b(non-alcoholic|zero-proof|zero proof|mocktail|alcohol-free|virgin)\b/.test(spiritText) ||
+          (baseSpirit.length === 0 && modifier.length === 0) ||
+          baseSpirit.every((s) => /^(none|n\/a|non-alcoholic|zero-proof)$/i.test(s));
 
         const searchBlob = [
           title,
@@ -1552,6 +2029,7 @@
           chefBio: chefInfo.bio,
           season: se.season,
           episode: se.episode,
+          epKey: se.epKey,
           seasonNum: se.season ? [`Season ${se.season}`] : [],
           epLabel: se.label,
           epSortKey: se.sortKey,
@@ -1562,10 +2040,88 @@
           flavorProfile,
           occasion,
           timeOfYear,
+          isZeroProof,
           cardTags: [...baseSpirit, ...type, ...format].slice(0, 4),
           accentTags: [...flavorProfile, ...timeOfYear].slice(0, 2),
           searchBlob
         };
+      }
+
+      /* =========================================================
+         BUILD SAUCES & ACCOMPANIMENTS DATASET
+         Belt-and-suspenders: Column AC OR Sauce/Dressing category
+         ========================================================= */
+      function buildSaucesDataset(recipes) {
+        const list = [];
+        let counter = 0;
+
+        recipes.forEach((rec) => {
+          const isStandaloneCat =
+            rec.menuCat.some((c) => /sauce|dressing|condiment/i.test(c)) ||
+            rec.subtype.some((s) => /^(dips?|sauce|dressing|salsa|pesto|vinaigrette)$/i.test(s));
+
+          const hasAccomp = rec.accompaniments && rec.accompaniments.length > 0;
+          if (!hasAccomp && !isStandaloneCat) return;
+
+          // Determine entries to create
+          const entries = hasAccomp ? rec.accompaniments : [rec.title];
+
+          entries.forEach((sauceName) => {
+            const cleanName = sauceName.trim();
+            if (!cleanName) return;
+
+            const isStandalone =
+              isStandaloneCat ||
+              cleanName.toLowerCase() === rec.title.toLowerCase();
+
+            const style = classifySauceStyle(cleanName);
+            const sauceTags = [style, ...rec.geo].slice(0, 3);
+            const pairingTags = [...rec.proSubcat, ...rec.proCat].slice(0, 2);
+
+            const searchBlob = [
+              cleanName,
+              rec.title,
+              style,
+              rec.chef,
+              rec.chefCode,
+              ...rec.proCat,
+              ...rec.proSubcat,
+              ...rec.geo,
+              ...rec.seasonTag,
+              ...rec.occasion
+            ]
+              .join(' ')
+              .toLowerCase();
+
+            list.push({
+              id: `s-${counter++}`,
+              kind: 'sauces',
+              title: cleanName,
+              parentTitle: rec.title,
+              isStandalone,
+              url: rec.url,
+              chef: rec.chef,
+              chefCode: rec.chefCode,
+              chefImg: rec.chefImg,
+              chefFallbacks: rec.chefFallbacks,
+              epLabel: rec.epLabel,
+              epSortKey: rec.epSortKey,
+              sauceStyle: [style],
+              proCat: rec.proCat,
+              proSubcat: rec.proSubcat,
+              geo: rec.geo,
+              gRegion: rec.gRegion,
+              seasonTag: rec.seasonTag,
+              occasion: rec.occasion,
+              menuCat: rec.menuCat,
+              cardTags: sauceTags,
+              accentTags: pairingTags,
+              searchBlob
+            });
+          });
+        });
+
+        return list;
       }
 
       /* =========================================================
@@ -1581,6 +2137,7 @@
           if (mainResult.status === 'fulfilled' && mainResult.value.ok) {
             const mainText = await mainResult.value.text();
             state.recipes = parseCSV(mainText).map(normalizeRecipeRow).filter(Boolean);
+            state.sauces = buildSaucesDataset(state.recipes);
           }
 
           if (drinksResult.status === 'fulfilled' && drinksResult.value.ok) {
@@ -1590,6 +2147,7 @@
 
           state.loaded = true;
           updateCounts();
+          populateRandomizerDropdowns();
           els.loadingState.classList.add('hidden');
           renderCurrentMode();
         } catch (err) {
@@ -1604,6 +2162,7 @@
       function updateCounts() {
         els.countRecipes.textContent = state.recipes.length ? `(${state.recipes.length.toLocaleString()})` : '';
         els.countDrinks.textContent = state.drinks.length ? `(${state.drinks.length.toLocaleString()})` : '';
+        els.countSauces.textContent = state.sauces.length ? `(${state.sauces.length.toLocaleString()})` : '';
         const chefCount = buildChefsList().length;
         els.countChefs.textContent = chefCount ? `(${chefCount})` : '';
       }
@@ -1611,6 +2170,13 @@
       /* =========================================================
          FILTERING & SORTING
          ========================================================= */
+      function getDatasetForMode(mode) {
+        if (mode === 'recipes') return state.recipes;
+        if (mode === 'drinks') return state.drinks;
+        if (mode === 'sauces') return state.sauces;
+        return [];
+      }
+
       function getItemFieldValues(item, key) {
         if (key === 'chef') return item.chef ? [item.chef] : [];
         const val = item[key];
@@ -1620,11 +2186,15 @@
       function buildFilterDrawer() {
         if (state.mode === 'chefs') return;
         const schema = FILTER_SCHEMAS[state.mode];
-        const dataset = state.mode === 'recipes' ? state.recipes : state.drinks;
+        const dataset = getDatasetForMode(state.mode);
         const activeFilters = state.filters[state.mode];
 
-        els.drawerTitle.textContent =
-          state.mode === 'recipes' ? 'Intelligent Filtering — Main Recipes' : 'Intelligent Filtering — Drinks';
+        const titles = {
+          recipes: 'Intelligent Filtering — Main Recipes',
+          drinks: 'Intelligent Filtering — Drinks',
+          sauces: 'Intelligent Filtering — Sauces & Accompaniments'
+        };
+        els.drawerTitle.textContent = titles[state.mode] || 'Intelligent Filtering';
 
         els.drawerGrid.innerHTML = '';
 
@@ -1710,7 +2280,7 @@
           return;
         }
 
-        const dataset = state.mode === 'recipes' ? state.recipes : state.drinks;
+        const dataset = getDatasetForMode(state.mode);
         const activeFilters = state.filters[state.mode];
         const query = state.search.trim().toLowerCase();
 
@@ -1742,9 +2312,9 @@
         els.clearAllBtn.classList.toggle('hidden', activeCount === 0 && !state.search.trim());
         els.searchClear.classList.toggle('visible', state.search.length > 0);
 
-        const total = state.mode === 'recipes' ? state.recipes.length : state.drinks.length;
-        const noun = state.mode === 'recipes' ? 'recipes' : 'drinks';
-        const summaryHtml = `Showing <strong>${state.filtered.length.toLocaleString()}</strong> of ${total.toLocaleString()} ${noun}`;
+        const total = getDatasetForMode(state.mode).length;
+        const nouns = { recipes: 'recipes', drinks: 'drinks', sauces: 'sauces & accompaniments' };
+        const summaryHtml = `Showing <strong>${state.filtered.length.toLocaleString()}</strong> of ${total.toLocaleString()} ${nouns[state.mode] || 'items'}`;
         els.resultsCount.innerHTML = summaryHtml;
         els.drawerSummary.innerHTML = summaryHtml;
 
@@ -1794,6 +2364,18 @@
 
           const fallbacksAttr = (item.chefFallbacks || ['assets/chefs/Kitchen.png']).join('|');
 
+          const rightBadgeHtml =
+            item.kind === 'sauces'
+              ? `<span class="source-badge ${item.isStandalone ? 'standalone' : 'embedded'}">${item.isStandalone ? 'Standalone' : 'From Recipe'}</span>`
+              : item.epLabel
+                ? `<span class="ep-badge">${escapeHtml(item.epLabel)}</span>`
+                : '';
+
+          const parentHtml =
+            item.kind === 'sauces' && !item.isStandalone
+              ? `<div class="sauce-parent">Found in: <strong>${escapeHtml(item.parentTitle)}</strong></div>`
+              : '';
+
           card.innerHTML = `
             <div>
               <div class="card-top">
@@ -1807,13 +2389,14 @@
                   />
                   <span class="chef-name">${escapeHtml(item.chef)}</span>
                 </div>
-                ${item.epLabel ? `<span class="ep-badge">${escapeHtml(item.epLabel)}</span>` : ''}
+                ${rightBadgeHtml}
               </div>
               <h3 class="card-title" style="margin-top:0.7rem;">${escapeHtml(item.title)}</h3>
+              ${parentHtml}
               ${tagsHtml ? `<div class="card-tags" style="margin-top:0.7rem;">${tagsHtml}</div>` : ''}
             </div>
             <div class="card-footer">
-              <span>View Details</span>
+              <span>${item.kind === 'sauces' && !item.isStandalone ? 'View Parent Recipe' : 'View Details'}</span>
               <span>${item.url ? 'Recipe Link ↗' : '→'}</span>
             </div>
           `;
@@ -1902,8 +2485,8 @@
                 <span>${chef.drinks.toLocaleString()} Drinks</span>
               </div>
               <div class="chef-card-actions">
-                <button type="button" class="btn btn-primary" data-action="recipes" ${chef.recipes === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Recipes</button>
-                <button type="button" class="btn" data-action="drinks" ${chef.drinks === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>Drinks</button>
+                <button type="button" class="btn btn-primary" data-action="recipes" ${chef.recipes === 0 ? 'disabled' : ''}>Recipes</button>
+                <button type="button" class="btn" data-action="drinks" ${chef.drinks === 0 ? 'disabled' : ''}>Drinks</button>
               </div>
             </div>
           `;
@@ -1944,29 +2527,49 @@
 
         els.modalTitle.textContent = item.title;
 
-        const fields =
-          item.kind === 'recipes'
-            ? [
-                ['Menu Category', item.menuCat],
-                ['Subcategory', item.subcategory],
-                ['Subtype', item.subtype],
-                ['Meal', item.meal],
-                ['Protein Category', item.proCat],
-                ['Protein', item.proSubcat],
-                ['Region', item.gRegion],
-                ['Cuisine / Culture', item.geo],
-                ['Time of Year', item.seasonTag],
-                ['Occasion', item.occasion]
-              ]
-            : [
-                ['Base Spirit', item.baseSpirit],
-                ['Modifier', item.modifier],
-                ['Type', item.type],
-                ['Format', item.format],
-                ['Flavor Profile', item.flavorProfile],
-                ['Occasion', item.occasion],
-                ['Time of Year', item.timeOfYear]
-              ];
+        if (item.kind === 'sauces' && !item.isStandalone) {
+          els.modalSubtitle.innerHTML = `<div class="sauce-parent" style="margin-top:-0.4rem; margin-bottom:1.1rem;">Found in recipe: <strong>${escapeHtml(item.parentTitle)}</strong></div>`;
+        } else {
+          els.modalSubtitle.innerHTML = '';
+        }
+
+        let fields = [];
+        if (item.kind === 'recipes') {
+          fields = [
+            ['Accompaniment / Sauce', item.accompaniments],
+            ['Menu Category', item.menuCat],
+            ['Subcategory', item.subcategory],
+            ['Subtype', item.subtype],
+            ['Meal', item.meal],
+            ['Protein Category', item.proCat],
+            ['Protein', item.proSubcat],
+            ['Method', item.methods],
+            ['Region', item.gRegion],
+            ['Cuisine / Culture', item.geo],
+            ['Time of Year', item.seasonTag],
+            ['Occasion', item.occasion]
+          ];
+        } else if (item.kind === 'drinks') {
+          fields = [
+            ['Base Spirit', item.baseSpirit],
+            ['Modifier', item.modifier],
+            ['Type', item.type],
+            ['Format', item.format],
+            ['Flavor Profile', item.flavorProfile],
+            ['Occasion', item.occasion],
+            ['Time of Year', item.timeOfYear]
+          ];
+        } else {
+          fields = [
+            ['Source', [item.isStandalone ? 'Standalone Sauce / Dressing' : 'Included in Recipe']],
+            ['Sauce Style', item.sauceStyle],
+            ['Pairs With (Category)', item.proCat],
+            ['Pairs With (Protein)', item.proSubcat],
+            ['Cuisine / Culture', item.geo],
+            ['Time of Year', item.seasonTag],
+            ['Occasion', item.occasion]
+          ];
+        }
 
         els.modalMetaGrid.innerHTML = fields
           .filter(([, vals]) => vals && vals.length > 0)
@@ -1990,7 +2593,358 @@
 
       function closeDetailModal() {
         els.detailModal.classList.remove('open');
-        document.body.style.overflow = '';
+        if (!els.randomizerModal.classList.contains('open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      /* =========================================================
+         DINNER & A DRINK RANDOMIZER ENGINE
+         ========================================================= */
+      function populateRandomizerDropdowns() {
+        // Occasions union (prioritizing common ones)
+        const occSet = new Set();
+        state.drinks.forEach((d) => d.occasion.forEach((o) => occSet.add(o)));
+        state.recipes.forEach((r) => r.occasion.forEach((o) => occSet.add(o)));
+        const occasions = Array.from(occSet).sort((a, b) => a.localeCompare(b));
+
+        els.randOccasionSelect.innerHTML = '<option value="">Any Occasion</option>';
+        occasions.forEach((occ) => {
+          const opt = document.createElement('option');
+          opt.value = occ;
+          opt.textContent = occ;
+          els.randOccasionSelect.appendChild(opt);
+        });
+
+        // Chefs who appear in BOTH recipes & drinks (excluding Guest / The Kitchen)
+        const foodChefs = new Set(state.recipes.map((r) => r.chef));
+        const sharedChefs = Array.from(
+          new Set(
+            state.drinks
+              .map((d) => d.chef)
+              .filter((c) => foodChefs.has(c) && c !== 'The Kitchen' && c !== 'Guest Chef')
+          )
+        ).sort((a, b) => a.localeCompare(b));
+
+        els.randChefSelect.innerHTML = '<option value="">Any Chef</option>';
+        sharedChefs.forEach((c) => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          els.randChefSelect.appendChild(opt);
+        });
+      }
+
+      function getScopedFoodPool() {
+        return state.recipes.filter((r) => {
+          const cats = r.menuCat.map((c) => c.toLowerCase());
+          const meals = r.meal.map((m) => m.toLowerCase());
+
+          if (randState.scope === 'brunch') {
+            return meals.includes('breakfast') || cats.includes('breakfast') || r.occasion.some((o) => /brunch/i.test(o));
+          }
+          if (randState.scope === 'apps') {
+            return cats.some((c) => c === 'app' || c.includes('appetizer') || c.includes('snack'));
+          }
+          // Default: Dinner / Entree
+          const isDinnerOrEntree = meals.includes('dinner') || cats.includes('entree') || cats.includes('handheld');
+          const isDessert = cats.some((c) => c.includes('dessert'));
+          return isDinnerOrEntree && !isDessert;
+        });
+      }
+
+      function getScopedDrinkPool() {
+        return state.drinks.filter((d) => {
+          if (!randState.includeZeroProof && d.isZeroProof) return false;
+          if (randState.scope === 'brunch') {
+            const isBrunch =
+              d.occasion.some((o) => /brunch/i.test(o)) ||
+              d.type.some((t) => /bloody|mimosa|bellini|spritz/i.test(t));
+            return isBrunch || true; // Prefer brunch, allow fallback if filtered tightly
+          }
+          return true;
+        });
+      }
+
+      function getBrunchPreferredDrinks(pool) {
+        if (randState.scope !== 'brunch') return pool;
+        const strict = pool.filter(
+          (d) =>
+            d.occasion.some((o) => /brunch/i.test(o)) ||
+            d.type.some((t) => /bloody|mimosa|bellini|spritz/i.test(t))
+        );
+        return strict.length > 0 ? strict : pool;
+      }
+
+      function matchesSeason(itemTags, selectedSeason) {
+        if (!selectedSeason) return true;
+        if (!itemTags || itemTags.length === 0) return true; // Blanks act as year-round wildcard
+        return itemTags.some(
+          (t) =>
+            t.toLowerCase() === selectedSeason.toLowerCase() ||
+            t.toLowerCase() === 'all-season'
+        );
+      }
+
+      function matchesOccasion(itemTags, selectedOccasion) {
+        if (!selectedOccasion) return true;
+        if (!itemTags || itemTags.length === 0) return false;
+        return itemTags.some((t) => t.toLowerCase() === selectedOccasion.toLowerCase());
+      }
+
+      function pickRandom(arr, excludeId) {
+        if (!arr || arr.length === 0) return null;
+        if (arr.length === 1) return arr[0];
+        const filtered = excludeId ? arr.filter((x) => x.id !== excludeId) : arr;
+        const pool = filtered.length > 0 ? filtered : arr;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function spinRandomizer(target = 'both') {
+        randState.foodNote = '';
+        randState.drinkNote = '';
+
+        let foodPool = getScopedFoodPool();
+        let drinkPool = getBrunchPreferredDrinks(getScopedDrinkPool());
+
+        if (randState.mode === 'vibe') {
+          if (randState.season) {
+            const fSeason = foodPool.filter((r) => matchesSeason(r.seasonTag, randState.season));
+            const dSeason = drinkPool.filter((d) => matchesSeason(d.timeOfYear, randState.season));
+            if (fSeason.length) foodPool = fSeason;
+            if (dSeason.length) drinkPool = dSeason;
+          }
+          if (randState.occasion) {
+            const fOcc = foodPool.filter((r) => matchesOccasion(r.occasion, randState.occasion));
+            const dOcc = drinkPool.filter((d) => matchesOccasion(d.occasion, randState.occasion));
+            if (fOcc.length) foodPool = fOcc;
+            if (dOcc.length) drinkPool = dOcc;
+          }
+
+          if ((target === 'both' || target === 'food') && !randState.foodLocked) {
+            randState.food = pickRandom(foodPool, randState.food?.id);
+          }
+          if ((target === 'both' || target === 'drink') && !randState.drinkLocked) {
+            randState.drink = pickRandom(drinkPool, randState.drink?.id);
+          }
+        } else if (randState.mode === 'episode') {
+          // Build intersection of episodes present in both pools
+          const foodByEp = new Map();
+          foodPool.forEach((f) => {
+            if (!f.epKey) return;
+            if (!foodByEp.has(f.epKey)) foodByEp.set(f.epKey, []);
+            foodByEp.get(f.epKey).push(f);
+          });
+
+          const drinkByEp = new Map();
+          drinkPool.forEach((d) => {
+            if (!d.epKey) return;
+            if (!drinkByEp.has(d.epKey)) drinkByEp.set(d.epKey, []);
+            drinkByEp.get(d.epKey).push(d);
+          });
+
+          const sharedEps = Array.from(drinkByEp.keys()).filter((ep) => foodByEp.has(ep));
+
+          if (sharedEps.length === 0) {
+            randState.food = null;
+            randState.drink = null;
+          } else if (target === 'food' && randState.drink && foodByEp.has(randState.drink.epKey)) {
+            const epFoods = foodByEp.get(randState.drink.epKey);
+            if (epFoods.length <= 1) {
+              randState.foodNote = 'Only 1 dish in this episode — switch to By Vibe or Chef\'s Table to swap.';
+            } else {
+              randState.food = pickRandom(epFoods, randState.food?.id);
+            }
+          } else if (target === 'drink' && randState.food && drinkByEp.has(randState.food.epKey)) {
+            const epDrinks = drinkByEp.get(randState.food.epKey);
+            if (epDrinks.length <= 1) {
+              randState.drinkNote = 'Only 1 drink in this episode — switch to By Vibe or Chef\'s Table to swap.';
+            } else {
+              randState.drink = pickRandom(epDrinks, randState.drink?.id);
+            }
+          } else {
+            // Respect lock if one is locked and its episode has a counterpart
+            if (randState.foodLocked && randState.food && drinkByEp.has(randState.food.epKey)) {
+              const epDrinks = drinkByEp.get(randState.food.epKey);
+              randState.drink = pickRandom(epDrinks, randState.drink?.id);
+              if (epDrinks.length <= 1) randState.drinkNote = 'Only 1 drink aired in this episode.';
+            } else if (randState.drinkLocked && randState.drink && foodByEp.has(randState.drink.epKey)) {
+              const epFoods = foodByEp.get(randState.drink.epKey);
+              randState.food = pickRandom(epFoods, randState.food?.id);
+              if (epFoods.length <= 1) randState.foodNote = 'Only 1 matching dish aired in this episode.';
+            } else {
+              const chosenEp = sharedEps[Math.floor(Math.random() * sharedEps.length)];
+              randState.food = pickRandom(foodByEp.get(chosenEp));
+              randState.drink = pickRandom(drinkByEp.get(chosenEp));
+            }
+          }
+        } else if (randState.mode === 'chef') {
+          const validFood = foodPool.filter((f) => f.chef !== 'The Kitchen' && f.chef !== 'Guest Chef');
+          const validDrink = drinkPool.filter((d) => d.chef !== 'The Kitchen' && d.chef !== 'Guest Chef');
+
+          const foodByChef = new Map();
+          validFood.forEach((f) => {
+            if (!foodByChef.has(f.chef)) foodByChef.set(f.chef, []);
+            foodByChef.get(f.chef).push(f);
+          });
+
+          const drinkByChef = new Map();
+          validDrink.forEach((d) => {
+            if (!drinkByChef.has(d.chef)) drinkByChef.set(d.chef, []);
+            drinkByChef.get(d.chef).push(d);
+          });
+
+          const sharedChefs = Array.from(drinkByChef.keys()).filter((c) => foodByChef.has(c));
+          let activeChef = randState.chef;
+
+          if (!activeChef) {
+            if (randState.foodLocked && randState.food && drinkByChef.has(randState.food.chef)) {
+              activeChef = randState.food.chef;
+            } else if (randState.drinkLocked && randState.drink && foodByChef.has(randState.drink.chef)) {
+              activeChef = randState.drink.chef;
+            } else if (target === 'food' && randState.drink && foodByChef.has(randState.drink.chef)) {
+              activeChef = randState.drink.chef;
+            } else if (target === 'drink' && randState.food && drinkByChef.has(randState.food.chef)) {
+              activeChef = randState.food.chef;
+            } else if (sharedChefs.length) {
+              activeChef = sharedChefs[Math.floor(Math.random() * sharedChefs.length)];
+            }
+          }
+
+          const cFoods = foodByChef.get(activeChef) || [];
+          const cDrinks = drinkByChef.get(activeChef) || [];
+
+          if ((target === 'both' || target === 'food') && !randState.foodLocked) {
+            randState.food = pickRandom(cFoods, randState.food?.id);
+          }
+          if ((target === 'both' || target === 'drink') && !randState.drinkLocked) {
+            randState.drink = pickRandom(cDrinks, randState.drink?.id);
+          }
+        }
+
+        renderRandomizerView(foodPool.length, drinkPool.length);
+      }
+
+      function renderPairCard(container, item, side) {
+        const isFood = side === 'food';
+        const locked = isFood ? randState.foodLocked : randState.drinkLocked;
+        const note = isFood ? randState.foodNote : randState.drinkNote;
+
+        container.classList.toggle('locked', locked);
+
+        if (!item) {
+          container.innerHTML = `
+            <div class="pair-card-head">
+              <span class="pair-kicker">${isFood ? '🍽️ Main Dish' : '🍸 Drink Pairing'}</span>
+            </div>
+            <div style="padding: 1.5rem 0; text-align:center; color: var(--text-muted); font-size:0.88rem;">
+              No matching ${isFood ? 'dish' : 'drink'} found for this filter combination. Try widening your selection.
+            </div>
+          `;
+          return;
+        }
+
+        const fallbacksAttr = (item.chefFallbacks || ['assets/chefs/Kitchen.png']).join('|');
+        const pills = isFood
+          ? [...item.proSubcat, ...item.methods, item.cuisineOrigin || item.geo[0], item.hasVideo ? '▶ Video' : ''].filter(Boolean).slice(0, 4)
+          : [...item.baseSpirit, ...item.type, ...item.flavorProfile].filter(Boolean).slice(0, 4);
+
+        container.innerHTML = `
+          <div>
+            <div class="pair-card-head" style="margin-bottom:0.75rem;">
+              <span class="pair-kicker">${isFood ? '🍽️ Food' : '🍸 Drink'}</span>
+              <div class="pair-card-controls">
+                <button type="button" class="icon-btn ${locked ? 'active' : ''}" data-rand-lock="${side}">
+                  ${locked ? '🔒 Locked' : '🔓 Lock'}
+                </button>
+                <button type="button" class="icon-btn" data-rand-reroll="${side}" ${locked ? 'disabled' : ''}>
+                  ↻ Spin
+                </button>
+              </div>
+            </div>
+
+            <div class="card-top" style="margin-bottom:0.65rem;">
+              <div class="chef-pill">
+                <img
+                  src="${escapeAttr(item.chefImg)}"
+                  alt="${escapeAttr(item.chef)}"
+                  class="chef-avatar"
+                  data-fallbacks="${escapeAttr(fallbacksAttr)}"
+                />
+                <span class="chef-name">${escapeHtml(item.chef)}</span>
+              </div>
+              ${item.epLabel ? `<span class="ep-badge">${escapeHtml(item.epLabel)}</span>` : ''}
+            </div>
+
+            <h3 class="card-title" style="margin-bottom:0.65rem;">${escapeHtml(item.title)}</h3>
+            <div class="card-tags">
+              ${pills.map((p) => `<span class="tag">${escapeHtml(p)}</span>`).join('')}
+            </div>
+            ${note ? `<div class="pair-note" style="margin-top:0.7rem;">${escapeHtml(note)}</div>` : ''}
+          </div>
+
+          <div class="card-footer">
+            ${
+              item.url
+                ? `<a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">Open Recipe on Food Network ↗</a>`
+                : `<span style="color:var(--text-muted);">No link recorded</span>`
+            }
+          </div>
+        `;
+
+        attachImageFallbacks(container);
+
+        container.querySelector(`[data-rand-lock="${side}"]`)?.addEventListener('click', () => {
+          if (isFood) randState.foodLocked = !randState.foodLocked;
+          else randState.drinkLocked = !randState.drinkLocked;
+          renderRandomizerView();
+        });
+
+        container.querySelector(`[data-rand-reroll="${side}"]`)?.addEventListener('click', () => {
+          spinRandomizer(side);
+        });
+      }
+
+      function renderRandomizerView(foodCount, drinkCount) {
+        // Show/hide mode-specific controls
+        els.randVibeControls.classList.toggle('hidden', randState.mode !== 'vibe');
+        els.randChefControls.classList.toggle('hidden', randState.mode !== 'chef');
+
+        // Match banner
+        if (randState.mode === 'episode' && randState.food && randState.drink) {
+          els.randMatchBanner.textContent = `📺 As Seen Together on ${randState.food.epLabel}`;
+          els.randMatchBanner.classList.remove('hidden');
+        } else if (randState.mode === 'chef' && randState.food && randState.drink) {
+          els.randMatchBanner.textContent = `👨‍🍳 Chef's Table Menu by ${randState.food.chef}`;
+          els.randMatchBanner.classList.remove('hidden');
+        } else {
+          els.randMatchBanner.classList.add('hidden');
+        }
+
+        renderPairCard(els.randFoodCard, randState.food, 'food');
+        renderPairCard(els.randDrinkCard, randState.drink, 'drink');
+
+        if (foodCount !== undefined && drinkCount !== undefined) {
+          els.randPoolSummary.innerHTML = `Drawing from <strong>${foodCount.toLocaleString()}</strong> dishes &amp; <strong>${drinkCount.toLocaleString()}</strong> drinks`;
+        }
+      }
+
+      function openRandomizerModal() {
+        if (!state.loaded) return;
+        els.randomizerModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (!randState.food || !randState.drink) {
+          spinRandomizer('both');
+        } else {
+          renderRandomizerView();
+        }
+      }
+
+      function closeRandomizerModal() {
+        els.randomizerModal.classList.remove('open');
+        if (!els.detailModal.classList.contains('open')) {
+          document.body.style.overflow = '';
+        }
       }
 
       /* =========================================================
@@ -2012,6 +2966,8 @@
           els.searchInput.placeholder = 'Search recipes, chefs, proteins, cuisines, occasions...';
         } else if (mode === 'drinks') {
           els.searchInput.placeholder = 'Search cocktails, base spirits, modifiers, flavors...';
+        } else if (mode === 'sauces') {
+          els.searchInput.placeholder = 'Search sauces, dressings, glazes, butters, or parent dishes...';
         }
 
         renderCurrentMode();
@@ -2082,6 +3038,7 @@
         els.searchInput.value = '';
         state.filters.recipes = {};
         state.filters.drinks = {};
+        state.filters.sauces = {};
         switchMode('recipes');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -2130,9 +3087,69 @@
         if (e.target === els.detailModal) closeDetailModal();
       });
 
+      // Randomizer Events
+      els.openRandomizerBtn.addEventListener('click', openRandomizerModal);
+      els.randCloseBtn.addEventListener('click', closeRandomizerModal);
+      els.randomizerModal.addEventListener('click', (e) => {
+        if (e.target === els.randomizerModal) closeRandomizerModal();
+      });
+
+      els.randModeTabs.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          randState.mode = btn.dataset.randMode;
+          randState.foodLocked = false;
+          randState.drinkLocked = false;
+          els.randModeTabs.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          spinRandomizer('both');
+        });
+      });
+
+      els.randScopeTabs.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          randState.scope = btn.dataset.randScope;
+          randState.foodLocked = false;
+          randState.drinkLocked = false;
+          els.randScopeTabs.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          spinRandomizer('both');
+        });
+      });
+
+      els.randSeasonSelect.addEventListener('change', (e) => {
+        randState.season = e.target.value;
+        spinRandomizer('both');
+      });
+
+      els.randOccasionSelect.addEventListener('change', (e) => {
+        randState.occasion = e.target.value;
+        spinRandomizer('both');
+      });
+
+      els.randChefSelect.addEventListener('change', (e) => {
+        randState.chef = e.target.value;
+        randState.foodLocked = false;
+        randState.drinkLocked = false;
+        spinRandomizer('both');
+      });
+
+      els.randZeroProofToggle.addEventListener('change', (e) => {
+        randState.includeZeroProof = e.target.checked;
+        spinRandomizer('drink');
+      });
+
+      els.randUnlockBtn.addEventListener('click', () => {
+        randState.foodLocked = false;
+        randState.drinkLocked = false;
+        renderRandomizerView();
+      });
+
+      els.randSpinBothBtn.addEventListener('click', () => {
+        spinRandomizer('both');
+      });
+
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && els.detailModal.classList.contains('open')) {
-          closeDetailModal();
+        if (e.key === 'Escape') {
+          if (els.detailModal.classList.contains('open')) closeDetailModal();
+          else if (els.randomizerModal.classList.contains('open')) closeRandomizerModal();
         }
       });
 
